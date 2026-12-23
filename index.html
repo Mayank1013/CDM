@@ -448,6 +448,49 @@ td .faint{color:var(--faint)}
  .hide-s{display:none}.bar{flex-wrap:wrap;height:auto;padding:8px}.search{min-width:180px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ===== phase 1: stage bar, pre-checks, sales, close ===== */
+.btn:disabled{opacity:.4;pointer-events:none}
+.hdr2 .stg{margin-top:12px}
+.stg{display:flex;align-items:center;gap:16px;padding-top:12px;border-top:1px solid var(--line);min-width:0}
+.steps{display:flex;align-items:center;gap:6px;list-style:none;flex:none;margin:0;padding:0}
+.steps li{display:flex;align-items:center;gap:6px;color:var(--faint);font-weight:550;font-size:12.5px;white-space:nowrap}
+.steps li i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:650;background:var(--fill);color:var(--mute);flex:none}
+.steps li.done{color:var(--mute)}.steps li.done i{background:var(--ok-s);color:var(--ok)}
+.steps li.cur{color:var(--ink)}.steps li.cur i{background:var(--pri);color:#fff}
+.steps u{width:10px;height:1px;background:var(--line);text-decoration:none}
+.nxa{flex:1;min-width:0;padding-left:16px;border-left:1px solid var(--line)}
+.nxa b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nxa>span{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nxa>span .er{color:var(--er);font-weight:550}.nxa>span .wn{color:var(--wn);font-weight:550}
+.stg .btn{flex:none}
+.pck{flex:none}
+.pk1{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;align-items:stretch;padding:8px 6px}
+.pc{padding:0 12px;min-width:0;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:4px;justify-content:center;align-items:flex-start}.pc:first-child{border-left:0}
+.pl{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}.pl span{font-size:12px;font-weight:550;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl .lnk{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:6px}.pl .lnk:hover{background:var(--fill);text-decoration:none}
+.pc p{margin:0;font-size:11.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pks{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 12px;border-left:1px solid var(--line);color:var(--mute);font-size:11.5px;font-weight:550;transition:color .2s}.pks:hover{color:var(--ink)}
+.pk2{display:flex;gap:8px;align-items:flex-start;margin:0 12px 12px;padding:9px 12px;border-radius:12px;background:var(--wn-s);color:var(--wn);font-size:12px}
+.srow{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.srow:last-child{border-bottom:0}
+.srow>div{flex:1;min-width:0}.srow b{display:block;font-weight:600}.srow span{display:block;font-size:12px;color:var(--mute)}
+.sl0{display:flex;align-items:center;gap:12px;margin-bottom:10px}.sl0 b{display:block;font-weight:600}.sl0 span:not(.av3){display:block;font-size:12px;color:var(--mute)}
+.av3{width:36px;height:36px;border-radius:50%;background:var(--fill);color:var(--mute);display:grid;place-items:center;font-weight:650;font-size:12px;flex:none}
+.sl1{display:flex;align-items:center;gap:8px;margin-bottom:8px;color:var(--mute);font-size:12.5px;flex-wrap:wrap}
+.dcs{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:6px;border-radius:14px;background:var(--fill)}
+.dcs>div{flex:1;min-width:0}.dcs b{display:block;font-weight:600}.dcs span{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.cl li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.cl li:last-child{border-bottom:0}
+.cl b{display:block;font-weight:550}.cl span{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.ckb{flex:none;width:22px;height:22px;border-radius:7px;border:1.5px solid var(--faint);display:grid;place-items:center;color:#fff;margin-top:1px;transition:background .18s,border-color .18s,transform .12s}
+.ckb:active{transform:scale(.92)}.ckb.on{background:var(--pri);border-color:var(--pri)}.ckb:disabled{cursor:default}.ckb.on:disabled{opacity:.7}
+.hs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.hs li{display:flex;gap:12px;align-items:flex-start}.hs li>b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--fill);color:var(--mute);display:grid;place-items:center;font-size:12px;font-weight:650}
+.hs div b{display:block;font-weight:550}.hs div span{display:block;font-size:12px;color:var(--mute)}
+.hs+.note{margin-top:14px;margin-bottom:0}
+td.nxc{max-width:250px}td.nxc b{display:block;font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+td.nxc em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:250px}td.nxc em.er{color:var(--er)}td.nxc em.wn{color:var(--wn)}
+@media(max-height:820px){.vt-i{height:33px}.vt{gap:1px}.vnav{padding:8px}}
+@media(max-width:1100px){.stg{flex-wrap:wrap}.pk1{grid-template-columns:repeat(2,minmax(0,1fr))}.pks{display:none}}
 </style></head><body>
 <nav class="rail" id="rail" aria-label="Main"></nav>
 <div class="stage"><header class="bar"><label class="search"><span id="si"></span><input id="q" type="search" autocomplete="off" placeholder="Search case ID, customer, policy or application number" aria-label="Search cases"><kbd id="kb">Ctrl K</kbd></label><div class="barR" id="barR"></div></header><main class="page" id="page"></main></div>
@@ -461,7 +504,7 @@ const TODAY='2026-12-04',T=new Date(TODAY);
 const D=s=>new Date(String(s).slice(0,10)),days=s=>Math.round((D(s)-T)/864e5),addD=(s,n)=>new Date(D(s).getTime()+n*864e5).toISOString().slice(0,10);
 const fd=s=>s?D(s).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}):'—';
 const hm=()=>new Date().toTimeString().slice(0,5),mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-const NA='<span class="na">Not available</span>',V=v=>v==null||v===''?NA:v;
+const NA='<span class="na">Not at source</span>',V=v=>v==null||v===''?NA:v;
 const UPD='04 Dec 2026, 08:30';
 
 /* ===== cases (fictional, illustrative) ===== */
@@ -588,7 +631,56 @@ function evs(c){let e=c.ev?[...c.ev]:[[addD(c.rcd,-12)+' 10:15','Sales','Proposa
  R.filter(r=>r.cid===c.id).forEach(r=>e.push([r.ts,'Case','PCVC retrieval requested','Case system',r.ref]));
  ADD.filter(a=>a[5]===c.id).forEach(a=>e.push(a));
  mails(c).forEach(m=>e.push([m[0],'Comms',(m[1]==='in'?'Email received: ':'Email sent: ')+m[3],'Email gateway','EML-'+m[5]]));
+ Object.entries(c.stt||{}).forEach(([k,ts])=>e.push([ts,'Case','Stage started: '+STG.find(x=>x[0]===k)[1],'Portal','STG-'+k.toUpperCase()]));
+ if(c.sales){e.push([c.sales.sent+' 09:00','Case','Sales feedback request sent to '+c.sales.to,'Portal','SLS-REQ']);if(c.sales.reply)e.push([c.sales.reply.ts||c.sales.reply.dt+' 14:30','Case','Sales feedback received','Sales email','SLS-REP'])}
  return e.sort((a,b)=>b[0].localeCompare(a[0]))}
+
+/* ===== phase 1 workflow: stage, sales feedback, pre-checks, close (sample data) ===== */
+const nowTs=()=>TODAY+' '+hm();
+const STG=[['rv','Review','S4'],['ev','Evidence','S5 to S7'],['dc','Decide','S8, S9'],['rs','Respond','S10, S11'],['cl','Close','S12, S13']];
+const CK=[['flc','Free look','Life Asia','IR5'],['xflc','Extended free look','Life Asia','IR5'],['av','Sales aversion','AOP mailbox','IR10'],['bk','Bank complaints','bankcomplaints@ mailbox','IR11']];
+const DS={'Available':['ok','The source returned this record.'],'Not at source':['wn','The source system has no record for this case.'],'Not integrated yet':['','This source is not connected to the portal yet. Open it in the source system.'],'Retrieval pending':['in','A retrieval request is open. The record appears here when it returns.'],'Source error':['er','The source did not respond. Try again, or open it in the source system.']};
+const pass=()=>['Pass',null,'No flag at the source'];
+const XF=['Unknown','Not integrated yet','Extended free-look logic not received yet (OP7)'];
+const NAD={ev:'Collect PCVC, sales reply and documents',dc:'Decide as per the Grid',rs:'Send the final response, export RCA',cl:'Reassign to servrec03 in CSPS'};
+const P1={
+'SR-2026-12345':{stage:'dc',stt:{rv:'2026-11-19 09:40',ev:'2026-11-20 10:15',dc:'2026-11-24 14:05'},na:'Decide as per the Grid',due:'2026-12-05',
+ sales:{to:'R. Deshmukh (masked)',role:'Branch manager',sent:'2026-11-19',reply:{dt:'2026-11-20',rem:'The product features were discussed at the sale and the benefit illustration was shared and signed. No written promise of guaranteed returns was made. (Sample reply)',rec:'Review the sale conversation before concluding. (Sample reply)'}},
+ chk:{flc:pass(),xflc:XF,av:pass(),bk:pass()}},
+'SR-2026-12388':{stage:'rv',stt:{rv:'2026-12-03 10:05'},na:'Review the complaint, choose the route',due:'2026-12-05',
+ sales:{to:'A. Kulkarni (masked)',role:'Bank relationship manager',sent:'2026-12-03',reply:null},
+ chk:{flc:pass(),xflc:['Flag',null,'Source marks extended free-look eligibility (sample data)'],av:pass(),bk:['Unknown','Not integrated yet','The bankcomplaints@ mailbox is not connected to the portal yet']}},
+'SR-2026-12402':{stage:'ev',stt:{rv:'2026-10-29 09:20',ev:'2026-10-30 15:10'},na:'Request signature proof and PCVC',due:'2026-11-20',
+ sales:{to:'Partner team lead (masked)',role:'Third-party partner',sent:'2026-11-02',reply:null},
+ chk:{flc:pass(),xflc:XF,av:pass(),bk:['Flag',null,'2 bank complaints on this policy number']}},
+'SR-2026-12417':{stage:'cl',stt:{rv:'2026-11-21 10:00',ev:'2026-11-24 12:00',dc:'2026-11-30 16:20',rs:'2026-12-02 11:10',cl:'2026-12-03 15:45'},na:'Reassign to servrec03 in CSPS',due:'2026-12-04',cl0:{resp:1,bke:1},
+ sales:{to:'S. Patil (masked)',role:'Agent',sent:'2026-11-20',reply:{dt:'2026-11-21',rem:'No sales issue is raised on this complaint. (Sample reply)',rec:'No sales action needed. (Sample reply)'}},
+ chk:{flc:pass(),xflc:XF,av:pass(),bk:pass()}},
+'SR-2026-12431':{stage:'rv',stt:{rv:'2026-12-03 10:30'},na:'Review the complaint, choose the route',due:'2026-12-05',
+ sales:{to:'M. Iyer (masked)',role:'Agent',sent:'2026-12-04',reply:null},
+ chk:{flc:pass(),xflc:XF,av:['Unknown','Source error','The AOP mailbox did not respond at 08:30'],bk:pass()}},
+'SR-2026-12299':{stage:'rs',stt:{rv:'2026-11-11 09:15',ev:'2026-11-13 11:00',dc:'2026-11-27 12:40',rs:'2026-12-02 10:05'},na:'Send the final response, export RCA',due:'2026-12-05',cl0:{},
+ sales:{to:'Direct channel desk (masked)',role:'Online sales support',sent:'2026-11-11',reply:{dt:'2026-11-13',rem:'The OTP journey shows a summary screen only. Sales support has no further record of the customer conversation. (Sample reply)',rec:'Review the OTP record afresh. (Sample reply)'}},
+ chk:{flc:pass(),xflc:XF,av:['Flag',null,'1 sales aversion mail on file for this policy'],bk:pass()}}};
+CASES.forEach(c=>Object.assign(c,P1[c.id]));
+
+/* --- phase 1 helpers --- */
+const salesSt=c=>{const s=c.sales;if(!s)return null;if(s.reply)return 'Received';if(days(addD(s.sent,2))<0)return 'No response';return days(s.sent)===0?'Sent':'Awaiting'};
+const ssl=c=>{const s=salesSt(c);return !s?'No owner':s==='Sent'||s==='Awaiting'?'Awaiting reply':s};
+const stIdx=c=>STG.findIndex(s=>s[0]===c.stage);
+const stLbl=c=>STG[stIdx(c)][1];
+const nxTone=c=>{if(!c.due)return '';const d=days(c.due);return d<0?'er':d===0?'wn':''};
+const nxTxt=c=>{if(!c.due)return 'Handed off';const d=days(c.due);return d<0?`Overdue by ${-d} day${d<-1?'s':''}`:d===0?'Due today':`Due ${fd(c.due)}`};
+const tms=ts=>new Date(String(ts).replace(' ','T')+':00Z').getTime();
+const durx=ms=>{const m=Math.max(0,Math.round(ms/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return d?`${d} d ${h} h`:h?`${h} h ${m%60} min`:`${m} min`};
+const handling=c=>{const a=c.stt&&c.stt.rv;return a?tms(c.hand||nowTs())-tms(a):null};
+function breaches(c){const b=[];if(c.due&&days(c.due)<0)b.push(['er',`Next action overdue by ${-days(c.due)} day${days(c.due)<-1?'s':''}`]);if(days(c.sla)<0)b.push(['er',`SLA overdue by ${-days(c.sla)} day${days(c.sla)<-1?'s':''}`]);if(salesSt(c)==='No response')b.push(['wn','No response from sales at T+2']);return b}
+const clState=c=>S.cl[c.id]||(S.cl[c.id]={...(c.cl0||{})});
+const CLI=[['resp','Final response sent to the customer','Sent from your email client. The portal does not send email in Phase 1.'],['rca','RCA exported and attached','Use Export RCA in the case header.'],['sales','Sales feedback received, or closed as No response','Taken from the Sales tab.'],['appr','Approval recorded, if the Grid requires it','Follow the Empowerment Grid. Not checked for you.'],['bke','Backend items complete','Anything you raised with other teams is done.']];
+const clOn=(c,k)=>{if(k==='sales'){const s=salesSt(c);return !s||s==='Received'||s==='No response'}if(k==='appr'&&ownClose(c))return true;if(k==='resp'&&c.res)return true;if(k==='rca'&&c.res&&c.res.rca)return true;return !!clState(c)[k]};
+const clAuto=(c,k)=>k==='sales'||(k==='appr'&&ownClose(c))||(k==='resp'&&!!c.res)||(k==='rca'&&!!(c.res&&c.res.rca));
+
+const chkT=(c,k)=>{const x=c.chk[k];return x[0]==='Unknown'?'Unknown: '+x[1]+'. '+x[2]:x[0]+'. '+x[2]};
 
 /* ===== icons ===== */
 const IC={
@@ -620,15 +712,16 @@ const ico=(n,s=16,w=1.8,fill)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 
 
 /* ===== state ===== */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const S={view:'list',cid:null,tab:'ov',team:'',stream:'',f:{src:'',is:'',status:'',esc:'',pc:'',off:''},kpi:'',q:'',sort:['sla',1],mode:'video',vt:'player',tlf:'All',pl:{on:0,t:0,dur:252},theme:'light',cols:{},keep:'',unread:3,typing:false,ex:{}};
+const S={view:'list',cid:null,tab:'ov',team:'',stream:'',f:{src:'',is:'',status:'',esc:'',pc:'',off:'',stl:'',ss:''},kpi:'',q:'',sort:['sla',1],mode:'video',vt:'player',tlf:'All',pl:{on:0,t:0,dur:252},theme:'light',cols:{},keep:'',unread:3,typing:false,ex:{},cl:{},sx:{}};
 const SEG={},A={},F={};
 const TONE={Available:'ok','Retrieval pending':'wn',Unavailable:'er','Retrieval failed':'er',Fresh:'in','Under investigation':'in',Pending:'wn',Reopened:'er',Closed:'ok','Pending approval':'wn',High:'wn',Critical:'er'};
 const PEND=['Retrieval pending','Unavailable','Retrieval failed'];
+Object.assign(TONE,{Sent:'in',Awaiting:'in',Received:'ok','No response':'wn'});
 const chip=(t,tone,dot)=>`<span class="chip ${tone??TONE[t]??''} ${dot?'dot':''}">${esc(t)}</span>`;
 const BT={spark:'v',mic:'v',list:'b',file:'b',shield:'v',user:'t',card:'a',clock:'a',mail:'b',chat:'v',link:'b',bell:'r'};
 const ini=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase(),hue=n=>[...n].reduce((a,ch)=>a+ch.charCodeAt(0),0)%6;
 const teamCases=()=>CASES.filter(c=>!S.team||c.tm===S.team);
-const uniq=k=>[...new Set(CASES.map(c=>c[k]))].sort();
+const uniq=k=>k==='stl'?STG.map(x=>x[1]):k==='ss'?['Awaiting reply','Received','No response','No owner']:[...new Set(CASES.map(c=>c[k]))].sort();
 const slaTxt=c=>{const d=days(c.sla);return d<0?`${-d} day${d<-1?'s':''} overdue`:d===0?'Due today':`${d} day${d>1?'s':''} left`};
 const slaTone=c=>{const d=days(c.sla);return d<0?'er':d<=5?'wn':''};
 
@@ -668,13 +761,13 @@ function renderPage(anim){const p=$('#page');
 
 /* --- list --- */
 function vis(){const q=S.q.trim().toLowerCase(),f=S.f;
- const r=teamCases().filter(c=>(!q||[c.id,c.cu,c.pol,c.app].some(x=>x.toLowerCase().includes(q)))&&(!S.stream||c.st===S.stream)&&(!f.src||c.src===f.src)&&(!f.is||c.is===f.is)&&(!f.status||c.status===f.status)&&(!f.esc||c.esc===f.esc)&&(!f.pc||c.pc===f.pc)&&(!f.off||c.off===f.off)&&(!S.kpi||(S.kpi==='pcvc'?PEND.includes(c.pc):S.kpi==='od'?days(c.sla)<0:S.kpi==='wk'?days(c.sla)>=0&&days(c.sla)<=7:c.status===S.kpi)));
+ const r=teamCases().filter(c=>(!q||[c.id,c.cu,c.pol,c.app].some(x=>x.toLowerCase().includes(q)))&&(!S.stream||c.st===S.stream)&&(!f.src||c.src===f.src)&&(!f.is||c.is===f.is)&&(!f.status||c.status===f.status)&&(!f.esc||c.esc===f.esc)&&(!f.pc||c.pc===f.pc)&&(!f.off||c.off===f.off)&&(!f.stl||stLbl(c)===f.stl)&&(!f.ss||ssl(c)===f.ss)&&(!S.kpi||(S.kpi==='pcvc'?PEND.includes(c.pc):S.kpi==='od'?days(c.sla)<0:S.kpi==='wk'?days(c.sla)>=0&&days(c.sla)<=7:c.status===S.kpi)));
  const[k,d]=S.sort;return r.sort((a,b)=>(String(a[k])>String(b[k])?1:-1)*d)}
-const FD=[['src','Source'],['is','Issue'],['status','Status'],['esc','Escalation'],['pc','PCVC'],['off','Officer']];
+const FD=[['src','Source'],['is','Issue'],['status','Status'],['esc','Escalation'],['pc','PCVC'],['off','Officer'],['stl','Stage'],['ss','Sales feedback']];
 const KL={od:'Overdue',wk:'Due within 7 days',pcvc:'Awaiting PCVC',Fresh:'Fresh','Under investigation':'Under investigation',Pending:'Pending',Reopened:'Reopened'};
 const QS=[['Fresh','q0'],['Under investigation','q1'],['Pending','q2'],['Reopened','q3']];
 const OPT=[['pol','Policy number'],['rc','Received'],['off','Officer'],['pr','Priority']];
-const SORTS=[['sla','SLA due'],['rc','Received'],['id','Case ID'],['cu','Customer']];
+const SORTS=[['sla','SLA due'],['due','Next action'],['rc','Received'],['id','Case ID'],['cu','Customer']];
 function pgList(){const all=teamCases(),n=all.length||1,cnt=f=>all.filter(f).length,rows=vis(),C=S.cols;
  const od=all.filter(c=>days(c.sla)<0).sort((a,b)=>days(a.sla)-days(b.sla)),wk=all.filter(c=>days(c.sla)>=0&&days(c.sla)<=7),pv=all.filter(c=>PEND.includes(c.pc)),dt0=cnt(c=>days(c.sla)===0),sla=cnt(c=>days(c.sla)>=0),ropen=R.filter(r=>r.status==='Retrieval pending'&&all.some(c=>c.id===r.cid)).length;
  const hr=new Date().getHours(),gr=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening',dl=new Date(TODAY+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'});
@@ -683,11 +776,11 @@ function pgList(){const all=teamCases(),n=all.length||1,cnt=f=>all.filter(f).len
  const chips=[...(S.kpi?[[KL[S.kpi],'kclr','']]:[]),...fa.map(([k,v])=>[`${FD.find(x=>x[0]===k)[1]}: ${v}`,'fclr',k])];
  const showG=S.sort[0]==='sla'&&S.sort[1]>0,grp=c=>{const d=days(c.sla);return d<=0?0:d<=7?1:2},GN=['Needs action today','This week','Later'];
  const th=(k,l)=>`<th class="s" data-a="sort" data-v="${k}">${l}${S.sort[0]===k?ico(S.sort[1]>0?'up':'chev',13,2.2):''}</th>`;
- const ncol=6+OPT.filter(([k])=>C[k]).length;
+ const ncol=7+OPT.filter(([k])=>C[k]).length;
  const row=c=>`<tr class="rw" data-a="open" data-v="${c.id}" tabindex="0"><td class="nw"><i class="pd p-${c.pr.toLowerCase()}" title="${c.pr} priority"></i><b class="cid">${c.id}</b>${c.emp?`<span class="emc" title="Empowerment eligible · ${EMP[c.id].tag}">${ico('shieldok',14,2)}</span>`:''}<em>${c.cu}${c.fl.length?' · '+c.fl.join(', '):''}</em></td>
 <td>${c.sub}<em>${c.st} · ${SRC[c.src]||c.src}</em></td>${C.pol?`<td class="nw">${c.pol}<em>${c.app}</em></td>`:''}${C.rc?`<td class="nw">${fd(c.rc)}<em>${-days(c.rc)} days ago</em></td>`:''}
 <td><span class="stx"><i class="sd ${TONE[c.status]||''}"></i>${c.status}</span>${c.esc!=='L1'?`<em>Escalation ${c.esc}</em>`:''}</td>
-<td>${c.pc==='Not applicable'?'<span class="faint" title="Not applicable">—</span>':`<span class="stx"><i class="sd ${TONE[c.pc]||''}"></i>${c.pc}</span>`}</td>${C.off?`<td class="nw">${c.off}<em>Team ${c.tm}</em></td>`:''}${C.pr?`<td class="nw">${c.pr}</td>`:''}
+<td class="nxc" title="${esc(c.na)}"><b>${esc(c.na)}</b><em class="${nxTone(c)}">${stLbl(c)} · ${nxTxt(c)}</em></td><td>${c.pc==='Not applicable'?'<span class="faint" title="Not applicable">—</span>':`<span class="stx"><i class="sd ${TONE[c.pc]||''}"></i>${c.pc}</span>`}</td>${C.off?`<td class="nw">${c.off}<em>Team ${c.tm}</em></td>`:''}${C.pr?`<td class="nw">${c.pr}</td>`:''}
 <td class="nw sla"><b class="${days(c.sla)<0?'er':days(c.sla)===0?'wn':''}">${slaTxt(c)}</b><em>${fd(c.sla)}</em></td><td><span class="go">${ico('right',15,2)}</span></td></tr>`;
  let body='';if(showG){[0,1,2].forEach(g=>{const r=rows.filter(c=>grp(c)===g);if(r.length)body+=`<tr class="grp"><td colspan="${ncol}">${GN[g]}<b>${r.length}</b></td></tr>`+r.map(row).join('')})}else body=rows.map(row).join('');
  const filt=`<div class="dd" id="dd-filt"><button class="dt sm ${fa.length?'act':''}" data-a="dd" aria-haspopup="dialog">${ico('sliders',15)}<span>Filters</span>${fa.length?`<span class="cnt">${fa.length}</span>`:''}${ico('chev',16)}</button><div class="menu r keep fp" role="dialog" aria-label="Filters">${FD.map(([k,l])=>`<label>${l}<select data-fk="${k}"><option value="">All</option>${uniq(k).map(v=>`<option ${S.f[k]===v?'selected':''}>${esc(v)}</option>`).join('')}</select></label>`).join('')}<div class="ff"><span>${rows.length} of ${all.length} cases shown</span>${fa.length?`<button class="btn gh sm" data-a="fall">Clear filters</button>`:''}</div></div></div>`;
@@ -696,7 +789,7 @@ function pgList(){const all=teamCases(),n=all.length||1,cnt=f=>all.filter(f).len
 <div class="ovr">${att.map(([id,t,l,v,sub],i)=>`<button class="att rise ${v?'':'zero'} ${S.kpi===id?'on':''}" style="--i:${i+1}" data-a="kpi" data-v="${id}" aria-pressed="${S.kpi===id}"><span class="lb"><i class="sd ${v?t:''}"></i>${l}</span><b class="big num cu" data-n="${v}">${v}</b><span class="sb">${sub}</span></button>`).join('')}
 <div class="qc rise" style="--i:4"><div class="qh"><span>Queue by status</span><span><b>${all.length}</b> cases · ${Math.round(sla/n*100)}% within SLA</span></div><div class="qbar ${QS.some(q=>q[0]===S.kpi)?'f':''}">${QS.map(([k,q])=>{const v=cnt(c=>c.status===k);return v?`<i class="${q} ${S.kpi===k?'on':''}" style="flex:${v}" title="${k}: ${v}"></i>`:''}).join('')}</div><div class="qlg">${QS.map(([k,q])=>`<button class="${S.kpi===k?'on':''}" data-a="kpi" data-v="${k}" aria-pressed="${S.kpi===k}"><i class="${q}"></i>${k}<b>${cnt(c=>c.status===k)}</b></button>`).join('')}</div></div></div>
 <section class="card rise" style="--i:5;flex:1"><div class="tb">${seg('streams',[['','All streams'],['Mis-selling','Mis-selling'],['Policy servicing','Policy servicing']],S.stream,'stream')}<div class="fchips">${chips.map(([l,a,k])=>`<span class="fchip">${esc(l)}<button data-a="${a}" data-v="${k}" aria-label="Remove ${esc(l)}">${ico('x',12,2.4)}</button></span>`).join('')}${act?`<button class="btn gh sm" data-a="reset">Clear all</button>`:''}</div><span class="grow"></span>${filt}${view}</div>
-<div class="cb flush">${rows.length?`<table><thead><tr>${th('id','Case')}<th>Complaint</th>${C.pol?'<th>Policy</th>':''}${C.rc?th('rc','Received'):''}<th>Status</th><th>PCVC</th>${C.off?'<th>Officer</th>':''}${C.pr?'<th>Priority</th>':''}${th('sla','SLA due')}<th></th></tr></thead><tbody>${body}</tbody></table>`:emptyState('search','No cases match','Try a different search, or clear the filters to see your whole queue.',`<button class="btn pri" data-a="reset">Clear filters</button>`)}</div></section>`}
+<div class="cb flush">${rows.length?`<table><thead><tr>${th('id','Case')}<th>Complaint</th>${C.pol?'<th>Policy</th>':''}${C.rc?th('rc','Received'):''}<th>Status</th><th>Next action</th><th>PCVC</th>${C.off?'<th>Officer</th>':''}${C.pr?'<th>Priority</th>':''}${th('sla','SLA due')}<th></th></tr></thead><tbody>${body}</tbody></table>`:emptyState('search','No cases match','Try a different search, or clear the filters to see your whole queue.',`<button class="btn pri" data-a="reset">Clear filters</button>`)}</div></section>`}
 
 /* --- reports / settings --- */
 function pgRep(){const all=teamCases(),n=all.length||1,pc=x=>Math.round(x/n*100),c=f=>all.filter(f).length;
@@ -705,10 +798,13 @@ function pgRep(){const all=teamCases(),n=all.length||1,pc=x=>Math.round(x/n*100)
 function pgSet(){return `<div class="ph1 rise" style="--i:0"><div><h1>Settings</h1><p class="mute">Preferences for this prototype.</p></div></div><section class="card rise" style="--i:1;max-width:520px"><div class="ch"><h2>Appearance</h2></div><div class="cb"><p class="mute">The workspace always uses the light theme, so it looks the same on every device.</p></div></section>`}
 
 /* --- case workspace --- */
-const TABS=[['ov','Overview','home'],['pc','PCVC evidence','video'],['cp','Customer & policy','user'],['pf','Payments','card'],['dc','Documents','file'],['hi','History','hist'],['vb','AI call','mic'],['dr','Draft reply','mail']];
+const TABS=[['ov','Overview','home'],['pc','PCVC evidence','video'],['cp','Customer & policy','user'],['pf','Payments','card'],['dc','Documents','file'],['hi','History','hist'],['sl','Sales','users'],['vb','AI call','mic'],['dr','Draft reply','mail'],['cl','Close','ok']];
 function signals(c){const d=days(c.sla),s=[];
  s.push([d<0?'er':d<=5?'wn':'in',d<0?'err':'alert',d<0?`SLA overdue by ${-d} day${d<-1?'s':''}`:d===0?'SLA due today':`SLA due in ${d} days`,`Due ${fd(c.sla)}`,null]);
  if(c.st==='Mis-selling'){const m={Available:['ok','ok','PCVC evidence available',`${c.mode} · recorded ${fd(c.pcm.dt)}`],'Retrieval pending':['in','clock','PCVC retrieval in progress',(R.find(r=>r.cid===c.id)||{}).ref||'Request open'],Unavailable:['er','err','PCVC evidence unavailable','Request retrieval to view it'],'Retrieval failed':['er','err','PCVC retrieval failed','Raise a fresh request']}[c.pc];if(m)s.push([...m,'pc'])}
+ {const ss=salesSt(c);if(ss==='No response')s.push(['wn','alert','No response from sales','Closed at T+2. Send the request again if you still need it','sl'])}
+ CK.forEach(([k,l])=>{if(c.chk[k][0]==='Flag')s.push(['wn','alert','Pre-check flag: '+l,c.chk[k][2],'ov'])});
+ if(c.stage==='cl'&&!c.hand)s.push(['in','shieldok','Ready to hand off to servrec03','Open the Close tab','cl']);
  if(c.emp)s.push(['ok','shieldok','Eligible for empowerment','Can be resolved within SRO authority',null]);
  if(c.status==='Reopened')s.push(['er','err','Reopened case',`Linked to ${c.link[0]}`,'hi']);
  if(c.fail)s.push(['wn','alert',`${c.fail} failed premium debit${c.fail>1?'s':''}`,c.tx[c.tx.length-1][1].replace('Failed · ',''),'pf']);
@@ -717,7 +813,7 @@ function signals(c){const d=days(c.sla),s=[];
  const vs=VS[c.id];if(vs&&vs.st!=='idle')s.splice(1,0,vs.st==='live'?['in','mic','AI call in progress','The voice agent is speaking with the customer','vb']:vs.st==='sched'?['in','clock','AI call scheduled',slots(c)[vs.slot],'vb']:['ok','mic','AI call completed',vbDur(c)+' · summary ready','vb']);
  return s}
 const QL=[['Case records',[['c360','user','Customer 360'],['tl','hist','Policy timeline'],['svc','list','Service history'],['prev','file','Past cases']]],['Systems',[['sys:CSPS','ext','CSPS'],['sys:Orion','ext','Orion'],['sys:Talisma','ext','Talisma'],['sys:LMS','ext','LMS'],['sys:Copilot','spark','Copilot']]],['Response',[['draft','chat','Draft reply'],['guide','book','Guidelines']]]];
-function tabX(k,c){if(k==='pc'&&c.st==='Mis-selling')return `<i class="sd ${TONE[c.pc]||''}"></i>`;const v=VS[c.id];if(k==='vb'&&v&&v.st!=='idle')return `<i class="sd ${v.st==='done'?'ok':'in'}"></i>`;return ''}
+function tabX(k,c){if(k==='sl'&&c.sales)return `<i class="sd ${TONE[salesSt(c)]||''}"></i>`;if(k==='pc'&&c.st==='Mis-selling')return `<i class="sd ${TONE[c.pc]||''}"></i>`;const v=VS[c.id];if(k==='vb'&&v&&v.st!=='idle')return `<i class="sd ${v.st==='done'?'ok':'in'}"></i>`;return ''}
 const QL2=[['c360','user','Customer 360'],['svc','list','Service history'],['prev','file','Past cases'],['guide','book','Guidelines'],['sys:CSPS','ext','CSPS'],['sys:Orion','ext','Orion'],['sys:Talisma','ext','Talisma'],['sys:LMS','ext','LMS'],['sys:Copilot','spark','Copilot']];
 function pgCase(){const c=get(S.cid),d=days(c.sla),sg=signals(c).filter(x=>!/^SLA|^Eligible for empowerment|^Priority handling/.test(x[2]));
  return `<div class="ws3">
@@ -725,7 +821,7 @@ function pgCase(){const c=get(S.cid),d=days(c.sla),sg=signals(c).filter(x=>!/^SL
 <div class="idb"><div class="ttl"><h1>${c.id}</h1>${chip(c.status,null,1)}${c.emp?`<span class="chip ok">${ico('shieldok',12,2)}Empowerment eligible · ${EMP[c.id].tag}</span>${empTip(c,'emp-tip')}`:''}</div><p class="sub"><b>${c.cu}</b>${c.fl.length?' · '+c.fl.join(', '):''} · ${c.is} › ${c.sub}</p></div>
 <span class="grow"></span><div class="slab ${d<0?'er':d===0?'wn':''}"><span>SLA</span><b>${slaTxt(c)}</b><small>Due ${fd(c.sla)}</small></div><span class="vsep"></span>
 <button class="btn out" data-a="rca">${ico('down',15)}Export RCA</button><div class="dd" id="dd-act"><button class="btn pri" data-a="dd" aria-haspopup="menu">Take action ${ico('chev',15)}</button><div class="menu r" role="menu"><button class="mi prim" data-a="close" role="menuitem">${ico(c.res?'file':'check',16,2)}<span>${c.res?(c.status==='Closed'?'View resolution':'View approval request'):'Close complaint'}</span></button><hr>${[['vbstart','mic','Start AI investigation call'],['note','plus','Add internal note'],['query','chat','Raise query to another team'],['linked','link','View linked cases'],['assign','users','View assignment details']].map(([a,i,l])=>`<button class="mi" data-a="${a}" role="menuitem">${ico(i,16)}<span>${l}</span></button>`).join('')}</div></div></div>
-<div class="hmeta">${[['Stream',`${c.st} · ${SRC[c.src]||c.src}`],['Priority',c.pr],['Escalation',c.esc],['Received',fd(c.rc)],['Assigned',`Team ${c.tm} · ${c.off}`]].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}${sg.length?`<div class="alerts">${sg.map(([t,i,h,s2,go])=>`<button class="al2 ${t}" data-a="sig" data-v="${go||''}" title="${esc(s2)}">${t==='er'||t==='wn'?ico(i,14,2):`<i class="sd ${t}"></i>`}${h}</button>`).join('')}</div>`:''}</div></header>
+<div class="hmeta">${[['Stream',`${c.st} · ${SRC[c.src]||c.src}`],['Priority',c.pr],['Escalation',c.esc],['Received',fd(c.rc)],['Assigned',`Team ${c.tm} · ${c.off}`]].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}${sg.length?`<div class="alerts">${sg.map(([t,i,h,s2,go])=>`<button class="al2 ${t}" data-a="sig" data-v="${go||''}" title="${esc(s2)}">${t==='er'||t==='wn'?ico(i,14,2):`<i class="sd ${t}"></i>`}${h}</button>`).join('')}</div>`:''}</div>${stageBar(c)}</header>
 <div class="wbody"><nav class="card vnav rise" style="--i:1" aria-label="Case sections"><div class="vt" role="tablist" aria-orientation="vertical">${TABS.map(([k,l,ic])=>`<button role="tab" class="vt-i ${S.tab===k?'on':''}" aria-selected="${S.tab===k}" data-a="tab" data-v="${k}">${ico(ic,17)}<span>${l}</span>${tabX(k,c)}</button>`).join('')}</div>
 <div class="qlk"><h5>Quick links</h5><div class="qg">${QL2.filter(q=>!q[0].startsWith('sys:')).map(([v,i,l])=>`<button class="qk" data-a="ql" data-v="${v}">${ico(i,15)}<span>${l}</span></button>`).join('')}</div><div class="qsys">${QL2.filter(q=>q[0].startsWith('sys:')).map(([v,i,l])=>`<button class="qs" data-a="ql" data-v="${v}" title="Open ${l}">${l}${ico('ext',11,2)}</button>`).join('')}</div></div></nav>
 <section class="pane rise" style="--i:2" id="pane"></section></div></div>`}
@@ -744,8 +840,8 @@ const decision=c=>{const t=TD[c.id],a=AID[c.id],v=VS[c.id],full=vbFull(c),cf=ful
  return card('Tentative decision',`<div class="rec"><small>AI proposes</small><div class="o"><i class="${tn}"></i>${ol}</div><div class="r">${a.h}${a.amt?` <em>· ${a.amt}</em>`:''}</div><div class="conf">Confidence ${meter(cf)}<b>${confL(cf)} · ${cf}%</b>${full&&cf!==a.c?`<span class="${cf>a.c?'up':'dn'}">${cf>a.c?'up':'down'} from ${a.c}% after the AI call</span>`:v&&v.st==='live'?`<span>AI call in progress</span>`:''}</div></div>
 <h4>Why</h4><p>${a.why}</p><h4>Empowerment</h4><p class="empl ${ownClose(c)?'yes':c.emp?'':'no'}">${ico(ownClose(c)?'shieldok':c.emp?'alert':'info',15,2)}<span>${EMP[c.id].dec}</span></p><h4>Before you decide</h4><p>${t[0]}.</p><h4>Evidence used</h4><div class="chips">${ev.map(e=>`<span class="chip in">${e}</span>`).join('')}</div>
 <div class="dfoot"><p class="sm faint">AI recommendation only. You make the final decision.</p>${v&&v.st!=='idle'?'':`<button class="btn gh sm" data-a="vbopen">${ico('mic',14)}Verify with an AI call</button>`}</div>`,{icon:'spark',cls:'hero',act:`<span class="chip in">${ico('spark',12,2)}AI recommendation</span>`})};
-function pOv(c){return `<div class="g g57">${card('Complaint summary',`<div class="quote">${esc(c.n)}</div>${kv([['Original letter',`<button class="lnk" data-a="doc" data-v="Complaint letter|Available">View letter</button>`],['Date received',fd(c.rc)],['Complaint channel',SRC[c.src]||c.src],['Customer asks for',esc(c.ask)]])}<h4>Allegations</h4><ol class="al">${c.al.map((a,i)=>`<li><b>${i+1}</b><span>${esc(a)}</span></li>`).join('')}</ol>`,{icon:'file',cls:'summ',foot:`<button class="btn out" data-a="note">${ico('plus',15)}Add note</button><button class="btn pri" data-a="query">${ico('chat',15)}Raise query</button>`})}
-<div class="stack">${decision(c)}${card('Key case details',`<div class="kv2">${kv([['Customer',c.cu],['Customer ID',c.cid],['Policy number',c.pol],['Application no.',c.app],['Policy issue date',fd(c.iss)],['RCD',fd(c.rcd)],['Channel',c.ch],['Number of policies',1],['Case owner',c.off],['Case status',c.status]])}</div><div class="kv" style="margin-top:0"><span>Channel hierarchy</span><b>${c.hier}</b></div>`,{strip:1})}</div></div>`}
+function pOv(c){return `<div class="col">${prechecks(c)}<div class="g g57">${card('Complaint summary',`<div class="quote">${esc(c.n)}</div>${kv([['Original letter',`<button class="lnk" data-a="doc" data-v="Complaint letter|Available">View letter</button>`],['Date received',fd(c.rc)],['Complaint channel',SRC[c.src]||c.src],['Customer asks for',esc(c.ask)]])}<h4>Allegations</h4><ol class="al">${c.al.map((a,i)=>`<li><b>${i+1}</b><span>${esc(a)}</span></li>`).join('')}</ol>`,{icon:'file',cls:'summ',foot:`<button class="btn out" data-a="note">${ico('plus',15)}Add note</button><button class="btn pri" data-a="query">${ico('chat',15)}Raise query</button>`})}
+<div class="stack">${decision(c)}${card('Key case details',`<div class="kv2">${kv([['Customer',c.cu],['Customer ID',c.cid],['Policy number',c.pol],['Application no.',c.app],['Policy issue date',fd(c.iss)],['RCD',fd(c.rcd)],['Channel',c.ch],['Number of policies',1],['Case owner',c.off],['Case status',c.status]])}</div><div class="kv" style="margin-top:0"><span>Channel hierarchy</span><b>${c.hier}</b></div>`,{strip:1})}</div></div></div>`}
 
 const MSL=['Mode','Channel','Application no.','Policy no.','Activity source','Dialled number','Call / session ID','Date','Start time','End time','Call outcome','Repository','Last retrieved'];
 const SM={'Retrieval pending':'A retrieval request is open. The file will appear here once the repository returns it.',Unavailable:'This record could not be accessed directly. Request retrieval from the repository team.','Retrieval failed':'The last retrieval attempt failed. You can raise a fresh request.','Not conducted':'The system shows no PCVC was conducted for this application.'};
@@ -842,7 +938,65 @@ A.vbtake=()=>toast('Prototype: this would connect the call to your phone');
 A.vbview=t=>{vbS(get(S.cid)).view=t.dataset.v;renderPane(false)};
 A.vbnote=()=>{const c=get(S.cid);ADD.push([TODAY+' '+hm(),'Case','Note added: AI call summary saved to case notes','Case system','NOTE-'+(ADD.length+1),c.id]);toast('Call summary added to case notes')};
 A.vbagain=()=>{const v=vbS(get(S.cid));clearTimeout(v._t);Object.assign(v,{st:'idle',i:0,ans:0,view:'sum',when:'now'});renderPage(false)};
-const PANES={ov:pOv,pc:pPc,cp:pCp,pf:pPf,dc:pDc,hi:pHi,vb:pVb,dr:pDr};
+/* ===== phase 1 components: stage bar, pre-checks, sales, close ===== */
+const dsBlock=(st,sys,t)=>`<div class="dsn"><span class="chip ${DS[st][0]} dot">${st}</span><p>${esc(t||DS[st][1])}</p><button class="lnk" data-a="deep" data-v="${esc(sys)}">Open ${esc(sys)}</button></div>`;
+function stageBar(c){const ix=stIdx(c),done=!!c.hand,h=handling(c),nx=STG[ix+1];
+ const sub=done?`Handed off ${fd(c.hand.slice(0,10))}, ${c.hand.slice(11,16)}`:[`<span class="${nxTone(c)}">${nxTxt(c)}</span>`,h!=null?`Open ${durx(h)}`:''].filter(Boolean).join(' · ');
+ return `<div class="stg"><ol class="steps" aria-label="Case stage">${STG.map(([k,l],i)=>{const d=done||i<ix;return `<li class="${d?'done':i===ix?'cur':''}"${i===ix&&!done?' aria-current="step"':''}><i>${d?ico('check',11,3):i+1}</i><span>${l}</span></li>`}).join('<u></u>')}</ol>
+<div class="nxa"><b title="${esc(c.na)}">${esc(c.na)}</b><span>${sub}</span></div>
+${!done&&nx?`<button class="btn out sm" data-a="adv">Move to ${nx[1]}${ico('right',14,2)}</button>`:''}</div>`}
+
+function prechecks(c){const f=['flc','xflc'].some(k=>c.chk[k][0]==='Flag'),ss=salesSt(c);
+ const cell=([l,st,tone,txt,go,gv])=>`<div class="pc"><div class="pl"><span>${l}</span>${go?`<button class="lnk ic" data-a="${go==='tab'?'tab':go}" data-v="${esc(gv||'')}" title="${go==='tab'?'Open the Sales tab':'Open '+esc(gv||'')}" aria-label="${go==='tab'?'Open the Sales tab':'Open '+esc(gv||'')}">${ico(go==='tab'?'right':'ext',13,2)}</button>`:''}</div>${chip(st,tone,1)}${st==='Pass'?'':`<p title="${esc(txt)}">${esc(txt)}</p>`}</div>`;
+ const cs=CK.map(([k,l,sys])=>{const x=c.chk[k],un=x[0]==='Unknown';return [l,un?x[1]:x[0],un?(DS[x[1]][0]||''):x[0]==='Pass'?'ok':'wn',x[2],x[0]==='Pass'?'':'deep',sys]});
+ if(c.sales)cs.push(['Sales feedback',ss,TONE[ss]||'',ss==='Received'?'Received '+fd(c.sales.reply.dt):'Reply due '+fd(addD(c.sales.sent,2)),'tab','sl']);
+ return `<section class="card pck rise" style="--i:0"><div class="pk1">${cs.map(cell).join('')}<button class="pks" data-a="srcs" aria-label="Source status">${ico('list',15)}<span>Source status</span></button></div>${f?`<div class="pk2">${ico('info',14)}<span>Free-look flag. You may call and email the customer, then move the case to servrec03. The call is yours, as per the Grid.</span></div>`:''}</section>`}
+
+function srcRows(c){const pm={Available:'Available','Retrieval pending':'Retrieval pending',Unavailable:'Not at source','Retrieval failed':'Source error','Not conducted':'Not at source'}[c.pc];
+ const r=[['Customer 360','Available'],['Life Asia (LA)','Available'],['Billing and Fund Admin','Available'],['Surrender value and payout',c.sv?'Available':'Not at source']];
+ if(pm)r.push(['PCVC repository',pm]);
+ CK.forEach(([k,l,sys])=>{const x=c.chk[k];r.push([sys,x[0]==='Unknown'?x[1]:'Available'])});
+ const seen=new Set();return r.filter(x=>!seen.has(x[0])&&seen.add(x[0]))}
+function srcM(){const c=get(S.cid);
+ modal('Source status · '+esc(c.id),`<p class="sm mute" style="margin-bottom:10px">What each source returned for this case. A missing value is shown as missing, never as zero.</p>${srcRows(c).map(([s,st])=>`<div class="srow"><div><b>${esc(s)}</b><span>${esc(DS[st][1])}</span></div>${chip(st,DS[st][0],1)}${st==='Available'?'':`<button class="btn out sm" data-a="deep" data-v="${esc(s)}">Open</button>`}</div>`).join('')}`)}
+
+function pSl(c){const s=c.sales;if(!s)return `<div class="g g1">${card('Sales feedback',`<p class="mute">No sales owner was found in CSPS for this policy.</p>`,{icon:'users'})}</div>`;
+ const st=salesSt(c),ok=(S.sx[c.id]||{}).ok;
+ const left=card('Request',`<div class="sl0"><span class="av3">${ini(s.to.replace(/\(.*\)/,'').trim())}</span><div><b>${esc(s.to)}</b><span>${esc(s.role)} · found in CSPS as the seller</span></div></div>
+<div class="sl1">${ok?chip('Owner confirmed','ok',1):`<span>Still in the system?</span><button class="btn out sm" data-a="sconf">Confirm</button>`}<span class="grow"></span><button class="btn gh sm" data-a="schg">Change owner</button></div>
+${kv([['Request sent',fd(s.sent)],['Reminder, T+1',fd(addD(s.sent,1))],['Reply due, T+2',fd(addD(s.sent,2))]])}
+<p class="sm faint" style="margin-top:10px">The portal sends the request when the case is assigned. The format and the channel are still to be confirmed.</p>`,{strip:1,act:chip(st,null,1)});
+ const right=card('Sales reply',s.reply?`<h4 style="margin-top:0">Remarks</h4><p>${esc(s.reply.rem)}</p><h4>Recommendation</h4><p>${esc(s.reply.rec)}</p><p class="sm faint" style="margin-top:12px">Received ${fd(s.reply.dt)}. It goes into Sales Remarks and Sales Recommendation in the RCA.</p>`:`<div class="stt"><div class="ei">${ico(st==='No response'?'alert':'clock',22)}</div><b>${st==='No response'?'No response from sales':'Waiting for sales'}</b><p>${st==='No response'?'There was no reply by T+2, so this is closed as No response. Send the request again, or record a reply you got another way.':'The reply appears here and feeds the RCA. You can record one yourself if sales answered by email.'}</p></div>`,{icon:'chat',foot:s.reply?'':`<button class="btn out sm" data-a="sres">${st==='No response'?'Send again':'Send reminder'}</button><button class="btn pri sm" data-a="srec">Record reply</button>`});
+ return `<div class="g g2">${left}${right}</div>`}
+
+function handoffCard(c,done){const h=c.hand,ready=done&&c.stage==='cl';
+ const steps=[['Copy the case details','For the CSPS note.'],['Reassign in CSPS','Move it to servrec03. You do this today; the portal writes it back later.'],['Confirm here','When CSPS shows servrec03.']];
+ return card('Hand off to servrec03',h?`<div class="stt"><div class="ei">${ico('shieldok',22)}</div><b>Handed off to servrec03</b><p>Confirmed ${fd(h.slice(0,10))}, ${h.slice(11,16)}. servrec03 closes the case.</p></div>`:`<ol class="hs">${steps.map(([t,x],i)=>`<li><b>${i+1}</b><div><b>${t}</b><span>${x}</span></div></li>`).join('')}</ol>${ready?'':`<div class="note">${ico('info',15)}<span>${c.stage!=='cl'?'Move the case to Close first, then finish the checklist.':'Finish the closure checklist to enable the hand-off.'}</span></div>`}`,{icon:'users',strip:1,act:h?chip('Done','ok',1):'',foot:h?'':`<button class="btn out sm" data-a="hcopy">${ico('copy',14)}Copy details</button><button class="btn out sm" data-a="deep" data-v="CSPS">${ico('ext',14)}Open CSPS</button><button class="btn pri sm" data-a="hand" ${ready?'':'disabled'}>Confirm reassigned</button>`})}
+function clockCard(c){const ks=STG.filter(s=>c.stt&&c.stt[s[0]]),h=handling(c),br=breaches(c);
+ const rows=ks.map(([k,l],i)=>{const st=c.stt[k],nx=ks[i+1],en=nx?c.stt[nx[0]]:(c.hand||nowTs());return [l,st,tms(en)-tms(st),!nx&&!c.hand]});
+ return card('Case clock',`<table><thead><tr><th>Stage</th><th>Started</th><th>Time in stage</th></tr></thead><tbody>${rows.map(([l,s,d,cur])=>`<tr><td>${l}${cur?' '+chip('Now','in'):''}</td><td>${fd(s.slice(0,10))}, ${s.slice(11,16)}</td><td class="num">${durx(d)}</td></tr>`).join('')}</tbody></table>${h!=null?`<div class="kv" style="margin-top:6px"><span>Handling time</span><b>${durx(h)}</b></div>`:''}<div class="kv"><span>SLA due</span><b class="${slaTone(c)}">${fd(c.sla)} · ${slaTxt(c)}</b></div>${br.length?`<div class="chips" style="margin-top:8px">${br.map(([t,x])=>chip(x,t,1)).join('')}</div>`:''}<p class="sm faint" style="margin-top:10px">Recorded by the portal. Each stage also appears in History.</p>`,{icon:'clock',strip:1})}
+function decStrip(c){
+ if(c.res)return `<div class="dcs"><div><b>Decision · ${OUT[c.res.o][1]}</b><span>${esc(c.res.h)} · ${c.status==='Closed'?'Closed':'Sent for approval'} ${esc(c.res.at)}</span></div>${chip(c.status,null,1)}<button class="btn out sm" data-a="close">View</button></div>`;
+ return `<div class="dcs"><div><b>Decision not recorded yet</b><span>Record it here. The response and RCA items below fill in from it.</span></div><button class="btn pri sm" data-a="close">Record decision</button></div>`}
+function pCl(c){const done=CLI.every(([k])=>clOn(c,k)),n=CLI.filter(([k])=>clOn(c,k)).length;
+ return `<div class="g g2">${card('Closure checklist',`${decStrip(c)}<ul class="cl">${CLI.map(([k,l,h])=>{const on=clOn(c,k),au=clAuto(c,k);return `<li><button class="ckb ${on?'on':''}" ${au||c.hand?'disabled':''} data-a="clt" data-v="${k}" role="checkbox" aria-checked="${on}" aria-label="${esc(l)}">${on?ico('check',13,3):''}</button><div><b>${l}</b><span>${k==='appr'&&ownClose(c)?'Not needed. This case is within SRO empowerment.':k==='appr'?'Follow the Empowerment Grid. The portal does not check it for you.':k==='resp'&&c.res?'Recorded when you closed the complaint.':k==='rca'&&c.res&&c.res.rca?'Recorded when you closed the complaint.':h}${k==='sales'?' Updated automatically.':''}</span></div></li>`}).join('')}</ul>`,{icon:'ok',act:chip(`${n} of ${CLI.length}`,done?'ok':'')})}
+<div class="stack">${handoffCard(c,done)}${clockCard(c)}</div></div>`}
+
+/* --- phase 1 actions --- */
+A.adv=()=>{const c=get(S.cid),i=stIdx(c)+1;if(i>=STG.length)return;const k=STG[i][0];c.stage=k;(c.stt=c.stt||{})[k]=TODAY+' '+hm();c.na=NAD[k];c.due=addD(TODAY,1);toast('Moved to '+STG[i][1]);renderPage(false)};
+A.srcs=()=>srcM();
+A.deep=t=>{const c=get(S.cid);toast(`Prototype: this would open ${t.dataset.v}${c?' for policy '+c.pol:''}`)};
+A.sconf=()=>{const c=get(S.cid);(S.sx[c.id]=S.sx[c.id]||{}).ok=1;ADD.push([TODAY+' '+hm(),'Case','Sales owner confirmed: '+c.sales.to,'Portal','SLS-OWN-'+(ADD.length+1),c.id]);toast('Sales owner confirmed');renderPane(false)};
+A.schg=()=>{const c=get(S.cid);modal('Change sales owner',`<form class="fm" data-f="sown"><p class="sm mute" style="margin-bottom:8px">Use this when the seller in CSPS has left or moved. The request goes to the new owner.</p><label>Name<input name="n" required value="${esc(c.sales.to)}"></label><label>Role<input name="r" required value="${esc(c.sales.role)}"></label><div class="df" style="padding:0;border:0"><button type="button" class="btn gh" data-a="mclose">Cancel</button><button class="btn pri">Save owner</button></div></form>`)};
+F.sown=f=>{const d=Object.fromEntries(new FormData(f)),c=get(S.cid);c.sales.to=d.n.trim();c.sales.role=d.r.trim();(S.sx[c.id]=S.sx[c.id]||{}).ok=1;ADD.push([TODAY+' '+hm(),'Case','Sales owner changed to '+c.sales.to,'Portal','SLS-OWN-'+(ADD.length+1),c.id]);closeModal();toast('Sales owner updated');renderPage(false)};
+A.sres=()=>{const c=get(S.cid),again=salesSt(c)==='No response';if(again)c.sales.sent=TODAY;ADD.push([TODAY+' '+hm(),'Case',(again?'Sales feedback request sent again to ':'Reminder sent to ')+c.sales.to,'Portal','SLS-RMD-'+(ADD.length+1),c.id]);toast(again?'Prototype: request would be sent again':'Prototype: reminder would be sent');renderPage(false)};
+A.srec=()=>modal('Record sales reply',`<form class="fm" data-f="srec"><p class="sm mute" style="margin-bottom:8px">Paste what sales told you. It goes into the RCA as Sales Remarks and Sales Recommendation.</p><label>Remarks<textarea name="rem" rows="4" required placeholder="What sales says about the sale"></textarea></label><label>Recommendation<textarea name="rec" rows="3" required placeholder="What sales recommends"></textarea></label><div class="df" style="padding:0;border:0"><button type="button" class="btn gh" data-a="mclose">Cancel</button><button class="btn pri">Save reply</button></div></form>`);
+F.srec=f=>{const d=Object.fromEntries(new FormData(f)),c=get(S.cid);c.sales.reply={dt:TODAY,ts:TODAY+' '+hm(),rem:d.rem.trim(),rec:d.rec.trim()};closeModal();toast('Sales reply recorded');renderPage(false)};
+A.clt=t=>{const c=get(S.cid),s=clState(c),k=t.dataset.v;s[k]=!s[k];renderPane(false)};
+A.hcopy=()=>{const c=get(S.cid);copyText(`Case ${c.id} · ${c.cu} · Policy ${c.pol}\nReassign to servrec03 for closure.`,'Details copied')};
+A.hand=()=>{const c=get(S.cid);if(c.stage!=='cl'||!CLI.every(([k])=>clOn(c,k)))return;c.hand=TODAY+' '+hm();c.na='Handed off to servrec03';c.due=null;ADD.push([c.hand,'Case','Handed off to servrec03 (reassigned in CSPS)','Portal','HND-'+(ADD.length+1),c.id]);toast('Handed off to servrec03');renderPage(false)};
+
+const PANES={ov:pOv,pc:pPc,cp:pCp,pf:pPf,dc:pDc,hi:pHi,sl:pSl,vb:pVb,dr:pDr,cl:pCl};
 
 /* ===== modals ===== */
 function c360(){const c=get(S.cid);modal('Customer 360 · '+esc(c.cu),`<p class="sm mute" style="margin-bottom:8px">Prototype summary. In production this opens the Customer 360 record.</p>${kv([['Customer ID',c.cid],['Active policies',1],['Mobile',c.mob],['Email',c.em],['Last interaction','Service request · '+fd(c.sh[0][2])]])}`)}
@@ -877,6 +1031,7 @@ function closeM(){const c=get(S.cid),a=AID[c.id],own=ownClose(c);
 <div class="df" style="padding:0;border:0"><button type="button" class="btn gh" data-a="mclose">Cancel</button><button class="btn pri">${ico(own?'check':'right',15,2)}${own?'Close complaint':'Send for approval'}</button></div></form>`)}
 F.close=f=>{const d=Object.fromEntries(new FormData(f)),c=get(S.cid),own=ownClose(c),at=fd(TODAY)+', '+hm();
  c.res={o:d.o,h:d.h,t:d.t,at,rca:!!d.rca};c.status=own?'Closed':'Pending approval';
+ if(!c.hand){if(c.stage!=='cl'){c.stage='cl';(c.stt=c.stt||{}).cl=TODAY+' '+hm()}c.na=own?NAD.cl:'Wait for approval, then reassign to servrec03';c.due=addD(TODAY,1)}
  ADD.push([TODAY+' '+hm(),'Case',own?`Complaint closed: ${OUT[d.o][1]}`:`Sent to Head of SRO for approval: ${OUT[d.o][1]}`,'Case system','CLS-'+c.id.slice(-5),c.id]);
  closeModal();toast(own?'Complaint closed':'Sent to Head of SRO for approval');renderPage(false)};
 A.close=()=>{closeMenus();closeM()};
@@ -915,7 +1070,7 @@ function prog(){const a=$('#pgf');if(a){a.style.width=S.pl.t/S.pl.dur*100+'%';$(
 setInterval(()=>{if(S.pl.on){S.pl.t+=.25;if(S.pl.t>=S.pl.dur){S.pl.t=0;A.play()}prog()}},250);
 A.variant=t=>{const[v,l]=t.dataset.v.split('|'),c=get(S.cid),id=c.id;CHAT[id].push(['u',l]);S.typing=true;renderPane(false);setTimeout(()=>{CHAT[id].push(['d',v]);S.typing=false;if(S.view==='case'&&S.cid===id&&S.tab==='dr')renderPane(false)},RM?0:750)};
 A.copy=t=>{const c=get(S.cid),d=draft(c,CHAT[c.id][+t.dataset.v][1]);copyText('Subject: '+d.s+'\n\n'+d.b)};
-function copyText(x){const ok=()=>toast('Email copied'),fb=()=>{const a=document.createElement('textarea');a.value=x;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();r?ok():toast('Copy is blocked here. Select the text and copy it.')};
+function copyText(x,msg){const ok=()=>toast(msg||'Email copied'),fb=()=>{const a=document.createElement('textarea');a.value=x;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();r?ok():toast('Copy is blocked here. Select the text and copy it.')};
  try{navigator.clipboard.writeText(x).then(ok,fb)}catch(e){fb()}}
 function closeMenus(){$$('.dd.open').forEach(d=>d.classList.remove('open'))}
 A.rca=()=>exportRca(get(S.cid));
@@ -942,9 +1097,9 @@ async function exportRca(c){const ms=c.st==='Mis-selling',X=t=>String(t).replace
   L('No. of premiums paid / Survival payout / Surrender Value',`${c.np} / ${c.po||f} / ${c.sv||f}`),L('Policy Delivery Details / Mode',`Delivered ${fd(addD(c.iss,6))}, mode [SRO to confirm]`),
   L('Customer Approached during FLC','[Yes / No]'),L('Case process through STP','[Yes / No]'),L('First premium Debit Mode',c.pm+' [confirm: NACH / Cheque / Online]'),L('Green Channel Eligibility','[Yes / No]'),
   L('Customer Profile / Income',c.occ+' [Self Employed / Salaried]'),L('Customer Profession','[Doctor / Business / Teacher / IT Engineer / Banker etc.]'),L('Customer Annual Income',c.inc),
-  H('PCVC Remarks'),L('PCVC Mode',ms?c.mode+' (evidence: '+c.pc.toLowerCase()+') [Outbound Call / Video PCVC / Email / Chat / AVF / Webchat]':'Not applicable'),L('PCVC Remarks','[SRO to listen to the PCVC and share the remarks]'),
+  H('Pre-checks (portal)'),L('Free look',chkT(c,'flc')),L('Extended free look',chkT(c,'xflc')),L('Sales aversion mail (AOP mailbox)',chkT(c,'av')),L('Bank complaints mail (bankcomplaints@)',chkT(c,'bk')),H('PCVC Remarks'),L('PCVC Mode',ms?c.mode+' (evidence: '+c.pc.toLowerCase()+') [Outbound Call / Video PCVC / Email / Chat / AVF / Webchat]':'Not applicable'),L('PCVC Remarks','[SRO to listen to the PCVC and share the remarks]'),
   H('Calling Remarks'),L('Customer Contacted',vbFull(c)?'Yes, AI investigation call ('+vbDur(c)+', '+VS[c.id].lang+')':'[Yes / No]'),L('Number of attempts',f),L('Direct Escalation','[Yes / No] (current level '+c.esc+')'),L('Calling Comments',vbFull(c)?VB[c.id].sum:'[Gist of customer VOC and your discussion, in 3 to 4 points]'),
-  H('Sales Inputs'),L('Sales Remarks',f),L('Sales Recommendation',f),H('Resolution: SRO decision on the case'),Pp(c.res?OUT[c.res.o][1]+'. '+c.res.h+'. '+c.res.t:f),Pp('Empowerment: '+EMP[c.id].dec),Pp('AI recommendation for reference (draft): '+OUT[AID[c.id].o][1]+'. '+AID[c.id].h+(AID[c.id].amt?' ('+AID[c.id].amt+')':'')+'. Before deciding: '+TD[c.id][0]+'.')].join('');
+  H('Sales Inputs'),L('Sales owner',c.sales?c.sales.to+', '+c.sales.role+'. Request sent '+fd(c.sales.sent):f),L('Sales Remarks',c.sales&&c.sales.reply?c.sales.reply.rem:f),L('Sales Recommendation',c.sales&&c.sales.reply?c.sales.reply.rec:f),H('Resolution: SRO decision on the case'),Pp(c.res?OUT[c.res.o][1]+'. '+c.res.h+'. '+c.res.t:f),Pp('Empowerment: '+EMP[c.id].dec),Pp('AI recommendation for reference (draft): '+OUT[AID[c.id].o][1]+'. '+AID[c.id].h+(AID[c.id].amt?' ('+AID[c.id].amt+')':'')+'. Before deciding: '+TD[c.id][0]+'.')].join('');
  const W='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"',hd='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
  const blob=zip([['[Content_Types].xml',hd+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
   ['_rels/.rels',hd+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
