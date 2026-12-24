@@ -11,4 +11,4 @@ Live site: https://mayank1013.github.io/CDM/
 
 ## Documents
 
-- [BRS: SRO complaint portal (CDM), Word file](https://github.com/Mayank1013/CDM/raw/main/docs/BRS-SRO-complaint-portal.docx)
+- [BRS: SRO complaint portal (CDM), developer edition, Word file](https://github.com/Mayank1013/CDM/raw/main/docs/BRS-SRO-complaint-portal.docx)
