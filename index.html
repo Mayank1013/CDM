@@ -489,8 +489,59 @@ td .faint{color:var(--faint)}
 .hs+.note{margin-top:14px;margin-bottom:0}
 td.nxc{max-width:250px}td.nxc b{display:block;font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 td.nxc em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:250px}td.nxc em.er{color:var(--er)}td.nxc em.wn{color:var(--wn)}
+/* ===== additions: calls, sales follow-up ladder, classify and defend ===== */
+.mi small{margin-left:auto;padding-left:18px;color:var(--faint);font-size:11.5px;white-space:nowrap}
+i.av3{font-style:normal}
+#dd-call .menu{min-width:270px}#dd-call .mi span{white-space:nowrap}
+.lad{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.lad li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:0 12px;position:relative;padding-bottom:11px}
+.lad li:last-child{padding-bottom:0}
+.lad li::before{content:"";position:absolute;left:13px;top:30px;bottom:1px;width:1px;background:var(--line)}
+.lad li:last-child::before{display:none}
+.lad .dt2{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--fill);color:var(--faint);font-size:12px;font-weight:650;position:relative;z-index:1}
+.lad li.done .dt2{background:var(--ok-s);color:var(--ok)}
+.lad li.done.esc .dt2{background:var(--wn-s);color:var(--wn)}
+.lad li.now .dt2{background:var(--pri);color:var(--on-pri);box-shadow:0 0 0 4px var(--pri-s)}
+.lad li.skip .dt2{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.lad li.end .dt2{background:var(--wn-s);color:var(--wn)}
+.lad .w{min-width:0;padding-top:1px}
+.lad .w b{display:block;font-weight:600}
+.lad li.sched .w b,.lad li.skip .w b{color:var(--mute);font-weight:550}
+.lad .w span{display:block;font-size:12px;color:var(--mute);margin-top:1px}
+.lad li.now .w span:last-child{color:var(--pri);font-weight:550}
+.lad li.end .w span:last-child{color:var(--wn)}
+.lad .r{padding-top:1px;text-align:right;font-size:12px;color:var(--faint);white-space:nowrap;line-height:1.35}
+.lad .r b{display:block;color:var(--mute);font-weight:600}
+.cav{width:56px;height:56px;border-radius:50%;background:var(--fill);color:var(--mute);display:grid;place-items:center;font-weight:650;font-size:16px;margin-bottom:6px}
+.cth{font-size:32px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:6px 0 8px;text-align:center}
+.asw{display:flex;flex-direction:column;gap:12px;height:100%;min-height:0}
+.asw>.g{flex:1;height:auto;min-height:0}
+.ash{flex:none;display:flex;align-items:center;gap:10px}
+fieldset.fs{border:0;padding:0;margin:0;min-width:0;display:grid;gap:12px}
+fieldset.fs:disabled{opacity:.55}
+.srow .chip{flex:none}
+table.cmp td,table.cmp th{padding:8px 10px}
+.cf-ck{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.cf-ck .btn{margin-left:auto}
 @media(max-height:820px){.vt-i{height:33px}.vt{gap:1px}.vnav{padding:8px}}
 @media(max-width:1100px){.stg{flex-wrap:wrap}.pk1{grid-template-columns:repeat(2,minmax(0,1fr))}.pks{display:none}}
+/* ===== quiet status: coloured icon, plain text, no pill fills ===== */
+.chip{background:none!important;padding:0;height:auto;border-radius:0;gap:6px;color:var(--mute);font-weight:500}
+.chip.ok,.chip.wn,.chip.er,.chip.in{color:var(--ink)}
+.chip.ok::before,.chip.wn::before,.chip.er::before,.chip.in::before,.chip.dot::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--faint)}
+.chip.ok::before{background:var(--ok-i)}.chip.wn::before{background:var(--wn-i)}.chip.er::before{background:var(--er-i)}.chip.in::before{background:var(--in-i)}
+.chip:has(svg)::before{display:none}
+.chip.ok svg{color:var(--ok-i)}.chip.wn svg{color:var(--wn-i)}.chip.er svg{color:var(--er-i)}.chip.in svg{color:var(--in-i)}
+.chip.solid{background:none;color:var(--ink)}
+.al2,.al2.er,.al2.wn{background:none;color:var(--ink);padding:0 8px;height:26px;border-radius:8px;font-weight:500}
+.al2:hover{background:var(--fill);filter:none}
+.al2.er svg{color:var(--er-i)}.al2.wn svg{color:var(--wn-i)}
+.alerts{gap:2px}
+.fchip{background:var(--fill);color:var(--ink)}
+.dt .cnt{background:var(--fill);color:var(--mute)}
+
+.note,.note.okn{background:var(--fill);color:var(--ink)}
+.note svg{color:var(--wn-i)}.note.okn svg{color:var(--ok-i)}
+.pk2{background:var(--fill);color:var(--ink)}.pk2 svg{color:var(--wn-i)}
 </style></head><body>
 <nav class="rail" id="rail" aria-label="Main"></nav>
 <div class="stage"><header class="bar"><label class="search"><span id="si"></span><input id="q" type="search" autocomplete="off" placeholder="Search case ID, customer, policy or application number" aria-label="Search cases"><kbd id="kb">Ctrl K</kbd></label><div class="barR" id="barR"></div></header><main class="page" id="page"></main></div>
@@ -632,40 +683,44 @@ function evs(c){let e=c.ev?[...c.ev]:[[addD(c.rcd,-12)+' 10:15','Sales','Proposa
  ADD.filter(a=>a[5]===c.id).forEach(a=>e.push(a));
  mails(c).forEach(m=>e.push([m[0],'Comms',(m[1]==='in'?'Email received: ':'Email sent: ')+m[3],'Email gateway','EML-'+m[5]]));
  Object.entries(c.stt||{}).forEach(([k,ts])=>e.push([ts,'Case','Stage started: '+STG.find(x=>x[0]===k)[1],'Portal','STG-'+k.toUpperCase()]));
+ (c.calls||[]).forEach((k,i)=>e.push([k.ts,'Comms','Call to '+(k.to==='customer'?'customer':'sales owner')+': '+k.out+(k.out==='Connected'&&k.min?', '+k.min+' min':''),'Portal call log','CALL-'+(i+1)]));
+ if(c.sales)ladder(c).filter(r=>!r.fin&&r.o>=1&&r.st==='done').forEach(r=>e.push([r.date+' '+r.tm,'Comms',r.ev,r.who==='Automatic'?'Portal':r.who,'SLS-T'+r.o]));
  if(c.sales){e.push([c.sales.sent+' 09:00','Case','Sales feedback request sent to '+c.sales.to,'Portal','SLS-REQ']);if(c.sales.reply)e.push([c.sales.reply.ts||c.sales.reply.dt+' 14:30','Case','Sales feedback received','Sales email','SLS-REP'])}
  return e.sort((a,b)=>b[0].localeCompare(a[0]))}
 
 /* ===== phase 1 workflow: stage, sales feedback, pre-checks, close (sample data) ===== */
 const nowTs=()=>TODAY+' '+hm();
-const STG=[['rv','Review','S4'],['ev','Evidence','S5 to S7'],['dc','Decide','S8, S9'],['rs','Respond','S10, S11'],['cl','Close','S12, S13']];
+const STG=[['rv','Review','S4'],['ev','Evidence','S5 to S7'],['dc','Decide','S8, S9'],['rs','Respond','S10, S11'],['as','Assess',''],['cl','Close','S12, S13']];
 const CK=[['flc','Free look','Life Asia','IR5'],['xflc','Extended free look','Life Asia','IR5'],['av','Sales aversion','AOP mailbox','IR10'],['bk','Bank complaints','bankcomplaints@ mailbox','IR11']];
 const DS={'Available':['ok','The source returned this record.'],'Not at source':['wn','The source system has no record for this case.'],'Not integrated yet':['','This source is not connected to the portal yet. Open it in the source system.'],'Retrieval pending':['in','A retrieval request is open. The record appears here when it returns.'],'Source error':['er','The source did not respond. Try again, or open it in the source system.']};
 const pass=()=>['Pass',null,'No flag at the source'];
 const XF=['Unknown','Not integrated yet','Extended free-look logic not received yet (OP7)'];
-const NAD={ev:'Collect PCVC, sales reply and documents',dc:'Decide as per the Grid',rs:'Send the final response, export RCA',cl:'Reassign to servrec03 in CSPS'};
+const NAD={ev:'Collect PCVC, sales reply and documents',dc:'Decide as per the Grid',rs:'Send the final response, export RCA',as:'Confirm the classification and check defensibility',cl:'Reassign to servrec03 in CSPS'};
 const P1={
-'SR-2026-12345':{stage:'dc',stt:{rv:'2026-11-19 09:40',ev:'2026-11-20 10:15',dc:'2026-11-24 14:05'},na:'Decide as per the Grid',due:'2026-12-05',
- sales:{to:'R. Deshmukh (masked)',role:'Branch manager',sent:'2026-11-19',reply:{dt:'2026-11-20',rem:'The product features were discussed at the sale and the benefit illustration was shared and signed. No written promise of guaranteed returns was made. (Sample reply)',rec:'Review the sale conversation before concluding. (Sample reply)'}},
+'SR-2026-12345':{calls:[{to:'customer',who:'Anand Verma',ts:'2026-11-26 15:10',out:'Connected',min:7,note:'Customer says the agent promised guaranteed returns and wants a refund. He will share the illustration he signed. (Sample)',by:'SRO'}],stage:'dc',stt:{rv:'2026-11-19 09:40',ev:'2026-11-20 10:15',dc:'2026-11-24 14:05'},na:'Decide as per the Grid',due:'2026-12-05',
+ sales:{to:'R. Deshmukh (masked)',role:'Branch manager',ph:'98XXXXXX45',mgr:{n:'S. Kapoor (masked)',role:'Regional sales manager',ph:'98XXXXXX11'},head:{n:'N. Rao (masked)',role:'Zonal head, sales',ph:'98XXXXXX30'},sent:'2026-11-19',fu:{wa:'Read, reply received'},reply:{dt:'2026-11-20',via:'WhatsApp',rem:'The product features were discussed at the sale and the benefit illustration was shared and signed. No written promise of guaranteed returns was made. (Sample reply)',rec:'Review the sale conversation before concluding. (Sample reply)'}},
  chk:{flc:pass(),xflc:XF,av:pass(),bk:pass()}},
-'SR-2026-12388':{stage:'rv',stt:{rv:'2026-12-03 10:05'},na:'Review the complaint, choose the route',due:'2026-12-05',
- sales:{to:'A. Kulkarni (masked)',role:'Bank relationship manager',sent:'2026-12-03',reply:null},
+'SR-2026-12388':{stage:'rv',stt:{rv:'2026-12-01 10:05'},na:'Review the complaint, choose the route',due:'2026-12-05',
+ sales:{to:'A. Kulkarni (masked)',role:'Bank relationship manager',ph:'98XXXXXX62',mgr:{n:'D. Shah (masked)',role:'Branch head, partner bank',ph:'98XXXXXX08'},head:{n:'Bancassurance head (masked)',role:'Partner bank',ph:'98XXXXXX94'},sent:'2026-12-01',fu:{wa:'Delivered, not read',vo:'No answer'},reply:null},
  chk:{flc:pass(),xflc:['Flag',null,'Source marks extended free-look eligibility (sample data)'],av:pass(),bk:['Unknown','Not integrated yet','The bankcomplaints@ mailbox is not connected to the portal yet']}},
-'SR-2026-12402':{stage:'ev',stt:{rv:'2026-10-29 09:20',ev:'2026-10-30 15:10'},na:'Request signature proof and PCVC',due:'2026-11-20',
- sales:{to:'Partner team lead (masked)',role:'Third-party partner',sent:'2026-11-02',reply:null},
+'SR-2026-12402':{calls:[{to:'sales',who:'Partner team lead (masked)',ts:'2026-11-05 12:15',out:'No answer',min:0,note:'',by:'SRO'}],stage:'ev',stt:{rv:'2026-10-29 09:20',ev:'2026-10-30 15:10'},na:'Request signature proof and PCVC',due:'2026-11-20',
+ sales:{to:'Partner team lead (masked)',role:'Third-party partner',ph:'98XXXXXX27',mgr:null,head:{n:'Partner channel head (masked)',role:'Partner management',ph:'98XXXXXX72'},sent:'2026-11-02',fu:{wa:'Delivered, not read',vo:'Voicemail left'},reply:null},
  chk:{flc:pass(),xflc:XF,av:pass(),bk:['Flag',null,'2 bank complaints on this policy number']}},
-'SR-2026-12417':{stage:'cl',stt:{rv:'2026-11-21 10:00',ev:'2026-11-24 12:00',dc:'2026-11-30 16:20',rs:'2026-12-02 11:10',cl:'2026-12-03 15:45'},na:'Reassign to servrec03 in CSPS',due:'2026-12-04',cl0:{resp:1,bke:1},
- sales:{to:'S. Patil (masked)',role:'Agent',sent:'2026-11-20',reply:{dt:'2026-11-21',rem:'No sales issue is raised on this complaint. (Sample reply)',rec:'No sales action needed. (Sample reply)'}},
+'SR-2026-12417':{calls:[{to:'customer',who:'Sunita Rao',ts:'2026-11-25 11:05',out:'No answer',min:0,note:'',by:'SRO'},{to:'customer',who:'Sunita Rao',ts:'2026-11-25 17:30',out:'Connected',min:5,note:'Customer confirms the debit failed for lack of balance. She wants the policy reactivated and the late fee waived. She says the first notice reached her only after the status changed. (Sample)',by:'SRO'}],cls:{ok:true,o:'Partially accept',is:'Premium collection',sub:'Notice sent after the status changed',rc:'Communication gap',at:'Internal process',band:'Strong',ts:'2026-12-03 10:20',by:'SRO'},stage:'cl',stt:{rv:'2026-11-21 10:00',ev:'2026-11-24 12:00',dc:'2026-11-30 16:20',rs:'2026-12-02 11:10',as:'2026-12-03 10:20',cl:'2026-12-03 15:45'},na:'Reassign to servrec03 in CSPS',due:'2026-12-04',cl0:{resp:1,bke:1},
+ sales:{to:'S. Patil (masked)',role:'Agent',ph:'98XXXXXX19',mgr:{n:'Agency leader (masked)',role:'Agency manager',ph:'98XXXXXX53'},head:{n:'Area sales head (masked)',role:'Agency channel',ph:'98XXXXXX81'},sent:'2026-11-20',fu:{wa:'Read'},reply:{dt:'2026-11-21',via:'Email',rem:'No sales issue is raised on this complaint. (Sample reply)',rec:'No sales action needed. (Sample reply)'}},
  chk:{flc:pass(),xflc:XF,av:pass(),bk:pass()}},
 'SR-2026-12431':{stage:'rv',stt:{rv:'2026-12-03 10:30'},na:'Review the complaint, choose the route',due:'2026-12-05',
- sales:{to:'M. Iyer (masked)',role:'Agent',sent:'2026-12-04',reply:null},
+ sales:{to:'M. Iyer (masked)',role:'Agent',ph:'98XXXXXX36',mgr:{n:'Agency leader (masked)',role:'Agency manager',ph:'98XXXXXX53'},head:{n:'Area sales head (masked)',role:'Agency channel',ph:'98XXXXXX81'},sent:'2026-12-04',reply:null},
  chk:{flc:pass(),xflc:XF,av:['Unknown','Source error','The AOP mailbox did not respond at 08:30'],bk:pass()}},
-'SR-2026-12299':{stage:'rs',stt:{rv:'2026-11-11 09:15',ev:'2026-11-13 11:00',dc:'2026-11-27 12:40',rs:'2026-12-02 10:05'},na:'Send the final response, export RCA',due:'2026-12-05',cl0:{},
- sales:{to:'Direct channel desk (masked)',role:'Online sales support',sent:'2026-11-11',reply:{dt:'2026-11-13',rem:'The OTP journey shows a summary screen only. Sales support has no further record of the customer conversation. (Sample reply)',rec:'Review the OTP record afresh. (Sample reply)'}},
+'SR-2026-12299':{calls:[{to:'customer',who:'Deepa Nair',ts:'2026-11-28 10:40',out:'Connected',min:9,note:'Customer says the OTP screen showed only a summary and nobody told her the benefits are not guaranteed. She accepts she signed the illustration. (Sample)',by:'SRO'}],stage:'as',stt:{rv:'2026-11-11 09:15',ev:'2026-11-13 11:00',dc:'2026-11-27 12:40',rs:'2026-12-02 10:05',as:'2026-12-03 16:30'},na:'Confirm the classification and check defensibility',due:'2026-12-05',cl0:{},
+ sales:{to:'Direct channel desk (masked)',role:'Online sales support',ph:'98XXXXXX05',mgr:{n:'Desk lead (masked)',role:'Online sales support',ph:'98XXXXXX48'},head:null,sent:'2026-11-11',fu:{wa:'Delivered, not read',vo:'Answered. Reply captured'},reply:{dt:'2026-11-13',via:'Voice',rem:'The OTP journey shows a summary screen only. Sales support has no further record of the customer conversation. (Sample reply)',rec:'Review the OTP record afresh. (Sample reply)'}},
  chk:{flc:pass(),xflc:XF,av:['Flag',null,'1 sales aversion mail on file for this policy'],bk:pass()}}};
 CASES.forEach(c=>Object.assign(c,P1[c.id]));
 
 /* --- phase 1 helpers --- */
-const salesSt=c=>{const s=c.sales;if(!s)return null;if(s.reply)return 'Received';if(days(addD(s.sent,2))<0)return 'No response';return days(s.sent)===0?'Sent':'Awaiting'};
+const sAge=c=>-days(c.sales.sent);
+const escLv=c=>{const s=c.sales;if(!s||s.reply)return 0;const a=sAge(c);return Math.min(2,(a>=4?2:a>=3?1:0)+(s.boost||0))};
+const salesSt=c=>{const s=c.sales;if(!s)return null;if(s.reply)return 'Received';if(sAge(c)>=5)return 'No response';if(escLv(c)>0)return 'Escalated';return sAge(c)<=0?'Sent':'Awaiting'};
 const ssl=c=>{const s=salesSt(c);return !s?'No owner':s==='Sent'||s==='Awaiting'?'Awaiting reply':s};
 const stIdx=c=>STG.findIndex(s=>s[0]===c.stage);
 const stLbl=c=>STG[stIdx(c)][1];
@@ -674,16 +729,80 @@ const nxTxt=c=>{if(!c.due)return 'Handed off';const d=days(c.due);return d<0?`Ov
 const tms=ts=>new Date(String(ts).replace(' ','T')+':00Z').getTime();
 const durx=ms=>{const m=Math.max(0,Math.round(ms/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return d?`${d} d ${h} h`:h?`${h} h ${m%60} min`:`${m} min`};
 const handling=c=>{const a=c.stt&&c.stt.rv;return a?tms(c.hand||nowTs())-tms(a):null};
-function breaches(c){const b=[];if(c.due&&days(c.due)<0)b.push(['er',`Next action overdue by ${-days(c.due)} day${days(c.due)<-1?'s':''}`]);if(days(c.sla)<0)b.push(['er',`SLA overdue by ${-days(c.sla)} day${days(c.sla)<-1?'s':''}`]);if(salesSt(c)==='No response')b.push(['wn','No response from sales at T+2']);return b}
+function breaches(c){const b=[];if(c.due&&days(c.due)<0)b.push(['er',`Next action overdue by ${-days(c.due)} day${days(c.due)<-1?'s':''}`]);if(days(c.sla)<0)b.push(['er',`SLA overdue by ${-days(c.sla)} day${days(c.sla)<-1?'s':''}`]);{const q=salesSt(c);if(q==='No response')b.push(['wn','No response from sales after follow-up']);else if(q==='Escalated')b.push(['wn','Sales follow-up escalated to the '+(escLv(c)>1?'sales head':'sales manager')])}return b}
 const clState=c=>S.cl[c.id]||(S.cl[c.id]={...(c.cl0||{})});
-const CLI=[['resp','Final response sent to the customer','Sent from your email client. The portal does not send email in Phase 1.'],['rca','RCA exported and attached','Use Export RCA in the case header.'],['sales','Sales feedback received, or closed as No response','Taken from the Sales tab.'],['appr','Approval recorded, if the Grid requires it','Follow the Empowerment Grid. Not checked for you.'],['bke','Backend items complete','Anything you raised with other teams is done.']];
-const clOn=(c,k)=>{if(k==='sales'){const s=salesSt(c);return !s||s==='Received'||s==='No response'}if(k==='appr'&&ownClose(c))return true;if(k==='resp'&&c.res)return true;if(k==='rca'&&c.res&&c.res.rca)return true;return !!clState(c)[k]};
-const clAuto=(c,k)=>k==='sales'||(k==='appr'&&ownClose(c))||(k==='resp'&&!!c.res)||(k==='rca'&&!!(c.res&&c.res.rca));
+const CLI=[['resp','Final response sent to the customer','Sent from your email client. The portal does not send email in Phase 1.'],['rca','RCA exported and attached','Use Export RCA in the case header.'],['cls','Classification confirmed and defensibility reviewed','Confirm it in the Classify & defend tab.'],['sales','Sales feedback received, or closed as No response','Taken from the Sales tab.'],['appr','Approval recorded, if the Grid requires it','Follow the Empowerment Grid. Not checked for you.'],['bke','Backend items complete','Anything you raised with other teams is done.']];
+const clOn=(c,k)=>{if(k==='cls')return !!(c.cls&&c.cls.ok);if(k==='sales'){const s=salesSt(c);return !s||s==='Received'||s==='No response'}if(k==='appr'&&ownClose(c))return true;if(k==='resp'&&c.res)return true;if(k==='rca'&&c.res&&c.res.rca)return true;return !!clState(c)[k]};
+const clAuto=(c,k)=>k==='sales'||k==='cls'||(k==='appr'&&ownClose(c))||(k==='resp'&&!!c.res)||(k==='rca'&&!!(c.res&&c.res.rca));
 
 const chkT=(c,k)=>{const x=c.chk[k];return x[0]==='Unknown'?'Unknown: '+x[1]+'. '+x[2]:x[0]+'. '+x[2]};
 
+/* ===== additions: sales follow-up ladder, manual calls, classify and defend (sample data) ===== */
+const LAD=[[0,'Request sent by email','Email','Automatic'],[1,'AI WhatsApp reminder','WhatsApp','AI assistant'],[2,'AI voice call','Phone','AI assistant'],[3,'Escalated to the sales manager','WhatsApp and email','Automatic'],[4,'Escalated to the sales head','WhatsApp and email','Automatic']];
+const LTM={1:'09:30',2:'10:00',3:'09:00',4:'09:00'};
+const escTo=(c,i)=>(i===1?c.sales.mgr:c.sales.head)||{n:'Sales Quality team',role:'Fallback. Nobody at source',fb:1};
+function ladder(c){const s=c.sales,age=sAge(c),lv=escLv(c),b0=age>=4?2:age>=3?1:0,rp=s.reply,ra=rp?Math.max(0,days(rp.dt)-days(s.sent)):0,bts=s.bts||[],fu=s.fu||{};
+ const rows=LAD.map(([o,t,ch,who])=>{let st,res='',date=addD(s.sent,o),tm=LTM[o]||'09:00',ev='';const to=o>=3?escTo(c,o-2):null;
+  if(rp)st=o<=ra?'done':'skip';
+  else if(o<=2)st=o<=age?'done':'sched';
+  else{const need=o-2;st=lv>=need?'done':'sched';if(st==='done'&&b0<need){const b=bts[o===3?0:1-b0];if(b){date=b.slice(0,10);tm=b.slice(11,16)}res='early'}}
+  if(st==='skip')res='Not needed. The reply came in first.';
+  else if(st==='done'){const early=res==='early';res=o===0?'Sent at 09:00':o===1?(fu.wa||'Delivered, not read'):o===2?(fu.vo||'No answer'):(early?'Escalated early by you. ':'')+'Sent to '+to.n+' by WhatsApp and email. You are copied.';
+   ev=o===0?'':o===1?'AI WhatsApp reminder sent to '+s.to:o===2?'AI voice call to '+s.to+': '+res:'Escalated to the '+(o===3?'sales manager':'sales head')+', '+to.n}
+  else res=s.pause?'Paused':o>=3?'If there is still no reply, goes to '+to.n+'.':'Scheduled';
+  return {o,t,ch,who,date,tm,st,res,to,ev}});
+ let first=true;rows.forEach(r=>{if(r.st==='sched'&&first){first=false;r.st='now';if(!s.pause)r.res=r.o>=3?'Next, if there is still no reply. Goes to '+r.to.n+'.':'Runs next'}});
+ if(rp)rows.push({fin:1,t:'Reply received',st:'done',res:fd(rp.dt)+(rp.via?', by '+rp.via:''),ch:'',who:'',date:rp.dt});
+ else if(age>=5)rows.push({fin:1,t:'No response',st:'end',res:'The follow-up is complete. Call the owner yourself, or close this as No response.',ch:'',who:'',date:addD(s.sent,5)});
+ return rows}
+const ladRow=r=>`<li class="${r.st}${r.o>=3?' esc':''}"><span class="dt2">${r.st==='done'?ico('check',13,2.6):r.st==='now'?ico('clock',14,2):r.st==='end'?ico('alert',14,2):r.st==='skip'?'–':''}</span><div class="w"><b>${r.t}</b><span>${esc(r.res)}</span></div><div class="r">${r.fin?'':`<b>T+${r.o}</b>`}${fd(r.date)}</div></li>`;
+const followTxt=c=>{const s=c.sales;if(!s)return '';if(s.reply)return 'Reply received on '+fd(s.reply.dt)+(s.reply.via?' by '+s.reply.via:'');const q=salesSt(c);return q==='No response'?'No reply after the full follow-up: WhatsApp, voice call, then escalation to the manager and the head':q==='Escalated'?'No reply yet. Escalated to the '+(escLv(c)>1?'sales head':'sales manager'):'Waiting for a reply'};
+
+/* manual call: records only. The real call goes through the telephony integration, still to be confirmed. */
+const CALLN=['Connected','No answer','Busy','Wrong number','Call back later'];
+const custCalls=c=>(c.calls||[]).filter(k=>k.to==='customer');
+const callCont=c=>{const cc=custCalls(c),cn=cc.filter(k=>k.out==='Connected'),ai=vbFull(c);return cn.length||ai?'Yes'+(cn.length?', '+cn.length+' call'+(cn.length>1?'s':'')+' by the SRO':'')+(ai?(cn.length?' and ':', ')+'AI investigation call ('+vbDur(c)+', '+VS[c.id].lang+')':''):cc.length?'No. '+cc.length+' attempt'+(cc.length>1?'s':'')+', not connected':'[Yes / No]'};
+const callAtt=c=>{const n=custCalls(c).length+(vbFull(c)?1:0);return n?String(n):''};
+const callCom=c=>{const t=[...custCalls(c).filter(k=>k.out==='Connected'&&k.note).map(k=>fd(k.ts.slice(0,10))+': '+k.note),...(vbFull(c)?['AI call: '+VB[c.id].sum]:[])];return t.length?t.join(' '):'[Gist of customer VOC and your discussion, in 3 to 4 points]'};
+const callDD=c=>{const it=[['customer','Call customer',c.mob]];if(c.sales){it.push(['sales','Call sales owner',c.sales.ph||'No number at source']);const lv=escLv(c);if(lv>=1)it.push(['mgr','Call sales manager',escTo(c,1).ph||'No number at source']);if(lv>=2)it.push(['head','Call sales head',escTo(c,2).ph||'No number at source'])}
+ return `<div class="dd" id="dd-call"><button class="btn out" data-a="dd" aria-haspopup="menu" aria-label="Call" title="Call">${ico('phone',15)}${ico('chev',15)}</button><div class="menu r" role="menu">${it.map(([v,l,p])=>`<button class="mi" data-a="call" data-v="${v}" role="menuitem">${ico('phone',16)}<span>${l}</span><small>${esc(p)}</small></button>`).join('')}</div></div>`};
+function callTarget(c,w){if(w==='customer')return {type:'customer',lab:'the customer',n:c.cu,role:'Customer · registered mobile',ph:c.mob};
+ const x=w==='sales'?{n:c.sales.to,role:c.sales.role,ph:c.sales.ph}:escTo(c,w==='mgr'?1:2);return {type:'sales',lab:w==='sales'?'the sales owner':w==='mgr'?'the sales manager':'the sales head',n:x.n,role:x.role,ph:x.ph||'Not at source'}}
+function callDraw(){const k=S.call;if(!k)return;const nm=k.n.replace(/\(.*\)/,'').trim(),
+ head=`<div class="vb-hero"><div class="cav">${ini(nm)}</div><b>${esc(k.n)}</b><p>${esc(k.role)} · ${esc(k.ph)}</p></div>`;
+ if(k.st==='ready')modal('Call '+k.lab,head+`<div class="vguard">${ico('shield',15)}<span>${k.ph==='Not at source'?'There is no number at the source for this person. If you reached them another way, log the call.':'The number stays masked on screen and the dialer uses the full number. Prototype: no call is placed here. The telephony integration is still to be confirmed.'}</span></div>`,`<button class="btn gh" data-a="clog">Already called? Log it</button><span class="grow"></span><button class="btn gh" data-a="mclose">Cancel</button><button class="btn pri" data-a="cgo" ${k.ph==='Not at source'?'disabled':''}>${ico('phone',15)}Start call</button>`);
+ else if(k.st==='live')modal('On call',head+`<div class="cth" id="cth">${mm(k.sec)}</div><div style="text-align:center"><span class="chip ok dot">On call</span></div>`,`<span class="grow"></span><button class="btn pri" data-a="cend">End call</button>`);
+ else modal('Log the call',`<form class="fm" data-f="call"><p class="sm mute">${esc(k.n)} · ${esc(k.ph)}</p><div class="r2"><label>Outcome<select name="out">${CALLN.map(o=>`<option>${o}</option>`).join('')}</select></label><label>Duration, in minutes<input name="min" type="number" min="0" max="180" value="${k.sec?Math.max(1,Math.ceil(k.sec/60)):''}"></label></div><label>Gist of the conversation, in 3 or 4 points<textarea name="note" rows="4" placeholder="What they said"></textarea></label><p class="sm faint">It goes into History, and into Calling Remarks in the RCA. Say what was said. Skip the notes if nobody picked up.</p><div class="df" style="padding:0;border:0"><button type="button" class="btn gh" data-a="mclose">Cancel</button><button class="btn pri">Save call log</button></div></form>`)}
+/* classification (AI suggestion, sample) and the defensibility check */
+const RCS=['Sales conduct','Communication gap','Process or system failure','Customer misunderstanding','Product or policy terms','Not determined'];
+const ATS=['Sales channel','Internal process','Partner or bank','Customer','Shared','Not determined'];
+const CLS={
+'SR-2026-12345':{is:'Unfair business practice',sub:'Non-guaranteed benefits not explained',rc:'Sales conduct',at:'Sales channel',cf:71,cov:[['part','The sales owner denies a written promise. The sale conversation itself is not on record.'],['ok','PCVC video checked. It never says the benefits are non-guaranteed.'],['part','Covered by the PCVC finding. The script was not reviewed on its own.']]},
+'SR-2026-12388':{is:'Misrepresentation',sub:'Policy term misstated',rc:'Not determined',at:'Not determined',cf:44,cov:[['part','Signed proposal and policy both show 20 years. The sale conversation is not on record.'],['none','The PCVC is still being retrieved.'],['part','The signed proposal form is on record. Whether the term was explained is not.']]},
+'SR-2026-12402':{is:'Forgery / fraud',sub:'Signature disputed',rc:'Not determined',at:'Not determined',cf:49,cov:[['none','Proposal form and signature proof have not been received.'],['none','No application record to check against yet.'],['none','The specialist signature review has not started.']]},
+'SR-2026-12417':{is:'Premium collection',sub:'Notice sent after the status changed',rc:'Communication gap',at:'Internal process',cf:76,cov:[['ok','Bank return code shows insufficient balance. The failure was not on our side.'],['ok','Notice log shows the first notice went out after the status changed.'],['ok','Reactivation request is on file.']]},
+'SR-2026-12431':{is:'Mandate / payment',sub:'Bank mandate update not reflected',rc:'Process or system failure',at:'Internal process',cf:90,cov:[['ok','Update was requested on 18 Oct and is still pending.'],['ok','Both failed debits used the old, inactive mandate.'],['part','The new mandate confirmation has not been sent yet.']]},
+'SR-2026-12299':{is:'Unfair business practice',sub:'Benefits not explained',rc:'Customer misunderstanding',at:'Customer',cf:57,cov:[['ok','The earlier complaint SR-2026-11902 was reviewed. No new facts.'],['part','The OTP journey shows a summary screen only. The explanation itself is not on record.'],['ok','Sale documents are on record.']]}};
+const FS={Strong:'ok',Partial:'wn',Gap:'er','Cannot assess':''};
+const FGO={pc:'PCVC',dc:'Documents',ov:'Overview',sl:'Sales',call:'Call'};
+function defense(c){const x=CLS[c.id],ms=c.st==='Mis-selling',F=[];
+ const dl=docList(c).filter(d=>d[3]!=='Not applicable'),got=c.sales&&c.sales.reply,miss=dl.filter(d=>d[3]!=='Available'&&!(d[0]==='Sales investigation report'&&got)),pcBad=ms&&['Unavailable','Retrieval failed'].includes(c.pc);
+ F.push(['Evidence on record',!miss.length?'Strong':pcBad?'Gap':'Partial',!miss.length?'All '+dl.length+' documents are on record.':(dl.length-miss.length)+' of '+dl.length+' on record. Missing: '+miss.map(d=>d[0]).join(', ')+'.',!miss.length?null:(miss.some(d=>d[0]==='PCVC evidence')?'pc':'dc')]);
+ const cv=x&&x.cov;
+ if(!cv)F.push(['Allegations covered','Cannot assess','No coverage data for this case.','ov']);
+ else{const n0=cv.filter(k=>k[0]==='none').length,n1=cv.filter(k=>k[0]==='part').length,ok=cv.length-n0-n1;F.push(['Allegations covered',n0?'Gap':n1?'Partial':'Strong',ok+' of '+cv.length+' have evidence on record'+(n1?', '+n1+' partly':'')+(n0?', '+n0+' with none':'')+'.',n0||n1?'ov':null])}
+ const ss=c.sales?salesSt(c):null;
+ F.push(['Sales input',!c.sales?'Cannot assess':ss==='Received'?'Strong':ss==='No response'?'Partial':'Gap',!c.sales?'No sales owner was found in CSPS.':ss==='Received'?'Reply received'+(c.sales.reply.via?' by '+c.sales.reply.via:'')+' on '+fd(c.sales.reply.dt)+'.':ss==='No response'?'No reply after the full follow-up. Say so in the response.':'Still waiting for sales.',ss==='Received'||!c.sales?null:'sl']);
+ const cc=custCalls(c),cn=cc.filter(k=>k.out==='Connected'),ai=vbFull(c),hit=cn.length||ai;
+ F.push(['Customer contact',hit?'Strong':cc.length?'Partial':'Gap',hit?[cn.length?cn.length+' call'+(cn.length>1?'s':'')+' connected':'',ai?'AI call completed':''].filter(Boolean).join(' and ')+'.':cc.length?cc.length+' attempt'+(cc.length>1?'s':'')+', none connected.':'No call to the customer is on record. Calls made outside the portal are not counted.',hit?null:'call']);
+ const d=days(c.sla);F.push(['Timeliness',d<0?'Gap':'Strong',d<0?'SLA overdue by '+(-d)+' day'+(d<-1?'s':'')+'.':d===0?'SLA is due today.':'SLA due in '+d+' days.',null]);
+ F.push(['Decision authority',ownClose(c)?'Strong':'Cannot assess',ownClose(c)?'Within SRO empowerment.':'The Empowerment Grid is not linked yet. Confirm any approval it needs.',null]);
+ const gp=F.filter(f=>f[1]==='Gap').length,pt=F.filter(f=>f[1]==='Partial').length,cx=F.filter(f=>f[1]==='Cannot assess').length,band=cx>=3?'Not enough information':gp>=2?'Weak':gp||pt?'Moderate':'Strong';
+ return {F,band,tone:{Strong:'ok',Moderate:'wn',Weak:'er'}[band]||'',gp,pt,cx}}
+const clsRca=(c,H,L,Pp)=>{const k=c.cls,df=defense(c);return [H('Classification and defensibility'),...(k&&k.ok?[L('Outcome',OUT[k.o][1]),L('Issue',k.is+', '+k.sub),L('Root cause',k.rc),L('Attribution',k.at)]:[Pp('[SRO to confirm the classification in the portal]')]),L('Defensibility check (advisory)',df.band),...df.F.map(f=>L(f[0],f[1]+'. '+f[2]))]};
+
 /* ===== icons ===== */
-const IC={
+const IC={phone:'M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z',tag:'M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82zM7 7h.01',
 search:'M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-4.3-4.3',bell:'M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 003.4 0',
 chev:'M6 9l6 6 6-6',right:'M9 6l6 6-6 6',check:'M5 12l5 5L20 7',back:'M19 12H5M12 19l-7-7 7-7',dots:'M12 5h.01M12 12h.01M12 19h.01',
 list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',chart:'M4 20V10M10 20V4M16 20v-7M22 20H2',
@@ -716,12 +835,13 @@ const S={view:'list',cid:null,tab:'ov',team:'',stream:'',f:{src:'',is:'',status:
 const SEG={},A={},F={};
 const TONE={Available:'ok','Retrieval pending':'wn',Unavailable:'er','Retrieval failed':'er',Fresh:'in','Under investigation':'in',Pending:'wn',Reopened:'er',Closed:'ok','Pending approval':'wn',High:'wn',Critical:'er'};
 const PEND=['Retrieval pending','Unavailable','Retrieval failed'];
-Object.assign(TONE,{Sent:'in',Awaiting:'in',Received:'ok','No response':'wn'});
+Object.assign(TONE,{Sent:'in',Awaiting:'in',Escalated:'wn',Received:'ok','No response':'wn'});
+Object.assign(S,{cseg:'cls',hct:'Emails',cedit:{},call:null});
 const chip=(t,tone,dot)=>`<span class="chip ${tone??TONE[t]??''} ${dot?'dot':''}">${esc(t)}</span>`;
 const BT={spark:'v',mic:'v',list:'b',file:'b',shield:'v',user:'t',card:'a',clock:'a',mail:'b',chat:'v',link:'b',bell:'r'};
 const ini=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase(),hue=n=>[...n].reduce((a,ch)=>a+ch.charCodeAt(0),0)%6;
 const teamCases=()=>CASES.filter(c=>!S.team||c.tm===S.team);
-const uniq=k=>k==='stl'?STG.map(x=>x[1]):k==='ss'?['Awaiting reply','Received','No response','No owner']:[...new Set(CASES.map(c=>c[k]))].sort();
+const uniq=k=>k==='stl'?STG.map(x=>x[1]):k==='ss'?['Awaiting reply','Escalated','Received','No response','No owner']:[...new Set(CASES.map(c=>c[k]))].sort();
 const slaTxt=c=>{const d=days(c.sla);return d<0?`${-d} day${d<-1?'s':''} overdue`:d===0?'Due today':`${d} day${d>1?'s':''} left`};
 const slaTone=c=>{const d=days(c.sla);return d<0?'er':d<=5?'wn':''};
 
@@ -741,7 +861,7 @@ function placeThumbs(){$$('.seg').forEach(s=>{const th=$('.thumb',s),on=$('butto
 function countUp(){$$('.cu').forEach(el=>{const n=+el.dataset.n;if(!n)return;const t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/800);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};el.textContent='0';requestAnimationFrame(f)})}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)}
 function modal(title,body,foot){const m=$('#modal');m.innerHTML=`<div class="scrim" data-a="mclose"><div class="dlg" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="dh"><h3>${title}</h3><button class="ib" data-a="mclose" aria-label="Close">${ico('x',18)}</button></div><div class="db">${body}</div>${foot?`<div class="df">${foot}</div>`:''}</div></div>`;const f=$('input:not([readonly]),textarea,select',m);if(f)setTimeout(()=>f.focus(),60)}
-function closeModal(){const s=$('.scrim');if(!s)return;s.classList.add('out');setTimeout(()=>{$('#modal').innerHTML=''},RM?0:160)}
+function closeModal(){if(S.call&&S.call._t){clearInterval(S.call._t);S.call._t=null}const s=$('.scrim');if(!s)return;s.classList.add('out');setTimeout(()=>{$('#modal').innerHTML=''},RM?0:160)}
 const emptyState=(ic,t,s,btn)=>`<div class="empty"><div class="ei">${ico(ic,22)}</div><b>${t}</b><p>${s}</p>${btn||''}</div>`;
 
 /* ===== shell ===== */
@@ -798,12 +918,13 @@ function pgRep(){const all=teamCases(),n=all.length||1,pc=x=>Math.round(x/n*100)
 function pgSet(){return `<div class="ph1 rise" style="--i:0"><div><h1>Settings</h1><p class="mute">Preferences for this prototype.</p></div></div><section class="card rise" style="--i:1;max-width:520px"><div class="ch"><h2>Appearance</h2></div><div class="cb"><p class="mute">The workspace always uses the light theme, so it looks the same on every device.</p></div></section>`}
 
 /* --- case workspace --- */
-const TABS=[['ov','Overview','home'],['pc','PCVC evidence','video'],['cp','Customer & policy','user'],['pf','Payments','card'],['dc','Documents','file'],['hi','History','hist'],['sl','Sales','users'],['vb','AI call','mic'],['dr','Draft reply','mail'],['cl','Close','ok']];
+const TABS=[['ov','Overview','home'],['pc','PCVC evidence','video'],['cp','Customer & policy','user'],['pf','Payments','card'],['dc','Documents','file'],['hi','History','hist'],['sl','Sales','users'],['vb','AI call','mic'],['dr','Draft reply','mail'],['as','Classify & defend','tag'],['cl','Close','ok']];
 function signals(c){const d=days(c.sla),s=[];
  s.push([d<0?'er':d<=5?'wn':'in',d<0?'err':'alert',d<0?`SLA overdue by ${-d} day${d<-1?'s':''}`:d===0?'SLA due today':`SLA due in ${d} days`,`Due ${fd(c.sla)}`,null]);
  if(c.st==='Mis-selling'){const m={Available:['ok','ok','PCVC evidence available',`${c.mode} · recorded ${fd(c.pcm.dt)}`],'Retrieval pending':['in','clock','PCVC retrieval in progress',(R.find(r=>r.cid===c.id)||{}).ref||'Request open'],Unavailable:['er','err','PCVC evidence unavailable','Request retrieval to view it'],'Retrieval failed':['er','err','PCVC retrieval failed','Raise a fresh request']}[c.pc];if(m)s.push([...m,'pc'])}
- {const ss=salesSt(c);if(ss==='No response')s.push(['wn','alert','No response from sales','Closed at T+2. Send the request again if you still need it','sl'])}
+ {const ss=salesSt(c);if(ss==='No response')s.push(['wn','alert','No response from sales','The follow-up is complete. Call the owner or close this as No response','sl']);else if(ss==='Escalated')s.push(['wn','alert','Sales follow-up escalated','Sent to the '+(escLv(c)>1?'sales head':'sales manager'),'sl'])}
  CK.forEach(([k,l])=>{if(c.chk[k][0]==='Flag')s.push(['wn','alert','Pre-check flag: '+l,c.chk[k][2],'ov'])});
+ if(c.stage==='as'&&!c.hand&&!(c.cls&&c.cls.ok))s.push(['in','shieldok','Ready to classify','Open Classify & defend','as']);
  if(c.stage==='cl'&&!c.hand)s.push(['in','shieldok','Ready to hand off to servrec03','Open the Close tab','cl']);
  if(c.emp)s.push(['ok','shieldok','Eligible for empowerment','Can be resolved within SRO authority',null]);
  if(c.status==='Reopened')s.push(['er','err','Reopened case',`Linked to ${c.link[0]}`,'hi']);
@@ -813,14 +934,14 @@ function signals(c){const d=days(c.sla),s=[];
  const vs=VS[c.id];if(vs&&vs.st!=='idle')s.splice(1,0,vs.st==='live'?['in','mic','AI call in progress','The voice agent is speaking with the customer','vb']:vs.st==='sched'?['in','clock','AI call scheduled',slots(c)[vs.slot],'vb']:['ok','mic','AI call completed',vbDur(c)+' · summary ready','vb']);
  return s}
 const QL=[['Case records',[['c360','user','Customer 360'],['tl','hist','Policy timeline'],['svc','list','Service history'],['prev','file','Past cases']]],['Systems',[['sys:CSPS','ext','CSPS'],['sys:Orion','ext','Orion'],['sys:Talisma','ext','Talisma'],['sys:LMS','ext','LMS'],['sys:Copilot','spark','Copilot']]],['Response',[['draft','chat','Draft reply'],['guide','book','Guidelines']]]];
-function tabX(k,c){if(k==='sl'&&c.sales)return `<i class="sd ${TONE[salesSt(c)]||''}"></i>`;if(k==='pc'&&c.st==='Mis-selling')return `<i class="sd ${TONE[c.pc]||''}"></i>`;const v=VS[c.id];if(k==='vb'&&v&&v.st!=='idle')return `<i class="sd ${v.st==='done'?'ok':'in'}"></i>`;return ''}
+function tabX(k,c){if(k==='as')return c.cls&&c.cls.ok?'<i class="sd ok"></i>':c.stage==='as'?'<i class="sd in"></i>':'';if(k==='sl'&&c.sales)return `<i class="sd ${TONE[salesSt(c)]||''}"></i>`;if(k==='pc'&&c.st==='Mis-selling')return `<i class="sd ${TONE[c.pc]||''}"></i>`;const v=VS[c.id];if(k==='vb'&&v&&v.st!=='idle')return `<i class="sd ${v.st==='done'?'ok':'in'}"></i>`;return ''}
 const QL2=[['c360','user','Customer 360'],['svc','list','Service history'],['prev','file','Past cases'],['guide','book','Guidelines'],['sys:CSPS','ext','CSPS'],['sys:Orion','ext','Orion'],['sys:Talisma','ext','Talisma'],['sys:LMS','ext','LMS'],['sys:Copilot','spark','Copilot']];
 function pgCase(){const c=get(S.cid),d=days(c.sla),sg=signals(c).filter(x=>!/^SLA|^Eligible for empowerment|^Priority handling/.test(x[2]));
  return `<div class="ws3">
 <header class="card hdr2 rise" style="--i:0"><div class="r1"><button class="ib out" data-a="back" aria-label="Back to my cases">${ico('back',18)}</button>
 <div class="idb"><div class="ttl"><h1>${c.id}</h1>${chip(c.status,null,1)}${c.emp?`<span class="chip ok">${ico('shieldok',12,2)}Empowerment eligible · ${EMP[c.id].tag}</span>${empTip(c,'emp-tip')}`:''}</div><p class="sub"><b>${c.cu}</b>${c.fl.length?' · '+c.fl.join(', '):''} · ${c.is} › ${c.sub}</p></div>
 <span class="grow"></span><div class="slab ${d<0?'er':d===0?'wn':''}"><span>SLA</span><b>${slaTxt(c)}</b><small>Due ${fd(c.sla)}</small></div><span class="vsep"></span>
-<button class="btn out" data-a="rca">${ico('down',15)}Export RCA</button><div class="dd" id="dd-act"><button class="btn pri" data-a="dd" aria-haspopup="menu">Take action ${ico('chev',15)}</button><div class="menu r" role="menu"><button class="mi prim" data-a="close" role="menuitem">${ico(c.res?'file':'check',16,2)}<span>${c.res?(c.status==='Closed'?'View resolution':'View approval request'):'Close complaint'}</span></button><hr>${[['vbstart','mic','Start AI investigation call'],['note','plus','Add internal note'],['query','chat','Raise query to another team'],['linked','link','View linked cases'],['assign','users','View assignment details']].map(([a,i,l])=>`<button class="mi" data-a="${a}" role="menuitem">${ico(i,16)}<span>${l}</span></button>`).join('')}</div></div></div>
+${callDD(c)}<button class="btn out" data-a="rca">${ico('down',15)}Export RCA</button><div class="dd" id="dd-act"><button class="btn pri" data-a="dd" aria-haspopup="menu">Take action ${ico('chev',15)}</button><div class="menu r" role="menu"><button class="mi prim" data-a="close" role="menuitem">${ico(c.res?'file':'check',16,2)}<span>${c.res?(c.status==='Closed'?'View resolution':'View approval request'):'Close complaint'}</span></button><hr>${[['vbstart','mic','Start AI investigation call'],['note','plus','Add internal note'],['query','chat','Raise query to another team'],['linked','link','View linked cases'],['assign','users','View assignment details']].map(([a,i,l])=>`<button class="mi" data-a="${a}" role="menuitem">${ico(i,16)}<span>${l}</span></button>`).join('')}</div></div></div>
 <div class="hmeta">${[['Stream',`${c.st} · ${SRC[c.src]||c.src}`],['Priority',c.pr],['Escalation',c.esc],['Received',fd(c.rc)],['Assigned',`Team ${c.tm} · ${c.off}`]].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}${sg.length?`<div class="alerts">${sg.map(([t,i,h,s2,go])=>`<button class="al2 ${t}" data-a="sig" data-v="${go||''}" title="${esc(s2)}">${t==='er'||t==='wn'?ico(i,14,2):`<i class="sd ${t}"></i>`}${h}</button>`).join('')}</div>`:''}</div>${stageBar(c)}</header>
 <div class="wbody"><nav class="card vnav rise" style="--i:1" aria-label="Case sections"><div class="vt" role="tablist" aria-orientation="vertical">${TABS.map(([k,l,ic])=>`<button role="tab" class="vt-i ${S.tab===k?'on':''}" aria-selected="${S.tab===k}" data-a="tab" data-v="${k}">${ico(ic,17)}<span>${l}</span>${tabX(k,c)}</button>`).join('')}</div>
 <div class="qlk"><h5>Quick links</h5><div class="qg">${QL2.filter(q=>!q[0].startsWith('sys:')).map(([v,i,l])=>`<button class="qk" data-a="ql" data-v="${v}">${ico(i,15)}<span>${l}</span></button>`).join('')}</div><div class="qsys">${QL2.filter(q=>q[0].startsWith('sys:')).map(([v,i,l])=>`<button class="qs" data-a="ql" data-v="${v}" title="Open ${l}">${l}${ico('ext',11,2)}</button>`).join('')}</div></div></nav>
@@ -880,7 +1001,13 @@ function pDc(c){return `<div class="g g1">${card('Documents',`<table><thead><tr>
 const TLF=['All','Sales','Policy','Payments','Service','Comms','Complaint','Case'];
 function pHi(c){const e=evs(c).filter(x=>S.tlf==='All'||x[1]===S.tlf),em=mails(c).sort((a,b)=>b[0].localeCompare(a[0]));
  return `<div class="g g2">${card('Case timeline',`<div class="fc">${TLF.map(f=>`<button class="${S.tlf===f?'on':''}" data-a="tlf" data-v="${f}">${f}</button>`).join('')}</div>${e.length?`<div class="tl">${e.map(x=>`<div class="ev"><b>${esc(x[2])}</b><span>${fd(x[0])}, ${x[0].slice(11,16)} · ${x[3]} · ${esc(x[4])}</span></div>`).join('')}</div>`:`<p class="mute">No events in this category.</p>`}`,{icon:'clock'})}
-${card('Customer emails',`<div class="thread">${em.map(x=>`<div class="msg"><small>${fd(x[0])}, ${x[0].slice(11,16)} · ${x[1]==='in'?'Received from':'Sent by'} ${x[2]}</small><b>${x[3]}</b><br>${x[4]}</div>`).join('')}</div><p class="sm faint" style="margin-top:12px">Sample email chain. Source: CRM mailbox.</p>`,{icon:'mail'})}</div>`}
+${contactCard(c,em)}</div>`}
+function contactCard(c,em){const ct=S.hct||'Emails',cl=(c.calls||[]).slice().sort((a,b)=>b.ts.localeCompare(a.ts));
+ const tabs=`<div class="fc">${['Emails','Calls'].map(t=>`<button class="${ct===t?'on':''}" data-a="hct" data-v="${t}">${t}${t==='Calls'&&cl.length?' '+cl.length:''}</button>`).join('')}</div>`;
+ const body=ct==='Emails'?`<div class="thread">${em.map(x=>`<div class="msg"><small>${fd(x[0])}, ${x[0].slice(11,16)} · ${x[1]==='in'?'Received from':'Sent by'} ${x[2]}</small><b>${x[3]}</b><br>${x[4]}</div>`).join('')}</div><p class="sm faint" style="margin-top:12px">Sample email chain. Source: CRM mailbox.</p>`
+  :cl.length?`<div class="thread">${cl.map(k=>`<div class="msg"><small>${fd(k.ts.slice(0,10))}, ${k.ts.slice(11,16)} · Call to ${k.to==='customer'?'the customer':'the sales owner'}, ${esc(k.who)}</small><b>${esc(k.out)}${k.out==='Connected'&&k.min?', '+k.min+' min':''}</b>${k.note?'<br>'+esc(k.note):''}</div>`).join('')}</div><p class="sm faint" style="margin-top:12px">Calls logged in this portal. Calls made outside it are not listed.</p>`
+  :`<p class="mute">No calls logged yet. Use Call in the case header.</p>`;
+ return card('Emails and calls',tabs+body,{icon:'mail',act:`<button class="btn out sm" data-a="call" data-v="customer">${ico('phone',14)}Call customer</button>`})}
 
 function draft(c,v){const ms=c.st==='Mis-selling',rev=ms?'the proposal form, the benefit illustration, the pre-contract verification record'+(c.pc==='Available'?'':' (we are retrieving it)')+' and your policy documents':'your premium payment history, mandate details and service requests',s=`Re: Your complaint ${c.id} on policy ${c.pol}`,sg='\n\nRegards,\n[SRO name]\nService Recovery Team, HDFC Life';
  if(v==='short')return{s,b:`Dear ${c.cu},\n\nThank you for writing to us about policy ${c.pol}. We have registered your complaint as ${c.id} and are reviewing it. We will respond by ${fd(c.sla)}.`+sg};
@@ -905,7 +1032,7 @@ function pVb(c){const v=vbS(c),p=VB[c.id],sc=vbScript(c),ms=c.st==='Mis-selling'
  let right;
  if(v.st==='idle'){const sl=slots(c);right=card('AI investigation call',`<div class="vb-hero"><div class="ei">${ico('mic',24)}</div><b>Let the AI voice agent call ${c.cu.split(' ')[0]}</b><p>It asks the questions for this complaint type, records the answers and brings a summary and transcript back to this case.</p></div>
 <div class="vset">${kv([['Calls',`${c.mob} · registered mobile`],['Language',seg('vblang',LANGS.map(l=>[l,l]),v.lang,'vblang',{sm:1})],['When',seg('vbwhen',[['now','Call now'],['sched','Schedule']],v.when,'vbwhen',{sm:1})],...(v.when==='sched'?[['Time slot',dd('vbslot',sl[v.slot],sl.map((x,i)=>[String(i),x]),String(v.slot),{cls:'dt sm',r:1})]]:[])])}</div>${p.tz?`<p class="sm faint" style="margin-top:6px">${p.tz}</p>`:''}
-<div class="vguard">${ico('shield',15)}<span>The agent says it is an AI, asks consent to record, never promises an outcome, and hands the call to you if the customer asks for a person.</span></div>`,{icon:'mic',foot:`<button class="btn pri" data-a="vbgo">${ico(v.when==='now'?'mic':'clock',15)}${v.when==='now'?'Start AI call':'Schedule call'}</button>`})}
+<div class="vguard">${ico('shield',15)}<span>The agent says it is an AI, asks consent to record, never promises an outcome, and hands the call to you if the customer asks for a person.</span></div>`,{icon:'mic',foot:`<button class="btn gh" data-a="call" data-v="customer">${ico('phone',15)}Prefer to call yourself?</button><button class="btn pri" data-a="vbgo">${ico(v.when==='now'?'mic':'clock',15)}${v.when==='now'?'Start AI call':'Schedule call'}</button>`})}
  else if(v.st==='sched')right=card('AI investigation call',`<div class="vb-hero" style="padding-top:36px"><div class="ei">${ico('clock',24)}</div><b>Call scheduled</b><p>${slots(c)[v.slot]} · ${v.lang}</p><p class="sm">The agent will call ${c.mob}. The summary appears here when the call ends.</p></div>`,{icon:'mic',act:chip('Scheduled','in',1),foot:`<button class="btn gh" data-a="vbcancel">Cancel call</button><button class="btn pri" data-a="vbnow">${ico('mic',15)}Start now</button>`});
  else if(v.st==='live'){const ph=v.i===0?'Dialling '+c.mob:last[3]<0?'Consent and identity check':last[3]<n?`Question ${last[3]+1} of ${n}`:'Wrapping up';
   right=card('AI investigation call',`<div class="vlive"><i class="vdot"></i><b>${ph}</b><span class="num">${last?last[0]:'0:00'}</span></div><div class="vtx">${shown.map((l,i)=>vline(l,i===shown.length-1)).join('')}${v.i===0?'<div class="l"><div class="bub typing"><i></i><i></i><i></i></div></div>':''}</div>${v.lang!=='English'&&v.i?`<p class="sm faint" style="margin-top:10px">Shown in English, translated from ${v.lang}.</p>`:''}`,{icon:'mic',cls:'vbcard',act:chip('Live','er',1),foot:`<button class="btn out" data-a="vbtake">${ico('user',15)}Take over call</button><button class="btn out" data-a="vbend">End call</button>`})}
@@ -944,12 +1071,12 @@ function stageBar(c){const ix=stIdx(c),done=!!c.hand,h=handling(c),nx=STG[ix+1];
  const sub=done?`Handed off ${fd(c.hand.slice(0,10))}, ${c.hand.slice(11,16)}`:[`<span class="${nxTone(c)}">${nxTxt(c)}</span>`,h!=null?`Open ${durx(h)}`:''].filter(Boolean).join(' · ');
  return `<div class="stg"><ol class="steps" aria-label="Case stage">${STG.map(([k,l],i)=>{const d=done||i<ix;return `<li class="${d?'done':i===ix?'cur':''}"${i===ix&&!done?' aria-current="step"':''}><i>${d?ico('check',11,3):i+1}</i><span>${l}</span></li>`}).join('<u></u>')}</ol>
 <div class="nxa"><b title="${esc(c.na)}">${esc(c.na)}</b><span>${sub}</span></div>
-${!done&&nx?`<button class="btn out sm" data-a="adv">Move to ${nx[1]}${ico('right',14,2)}</button>`:''}</div>`}
+${!done&&nx?`<button class="btn out sm" data-a="adv" ${nx[0]==='cl'&&!clOn(c,'cls')?'disabled title="Confirm the classification first"':''}>Move to ${nx[1]}${ico('right',14,2)}</button>`:''}</div>`}
 
 function prechecks(c){const f=['flc','xflc'].some(k=>c.chk[k][0]==='Flag'),ss=salesSt(c);
  const cell=([l,st,tone,txt,go,gv])=>`<div class="pc"><div class="pl"><span>${l}</span>${go?`<button class="lnk ic" data-a="${go==='tab'?'tab':go}" data-v="${esc(gv||'')}" title="${go==='tab'?'Open the Sales tab':'Open '+esc(gv||'')}" aria-label="${go==='tab'?'Open the Sales tab':'Open '+esc(gv||'')}">${ico(go==='tab'?'right':'ext',13,2)}</button>`:''}</div>${chip(st,tone,1)}${st==='Pass'?'':`<p title="${esc(txt)}">${esc(txt)}</p>`}</div>`;
  const cs=CK.map(([k,l,sys])=>{const x=c.chk[k],un=x[0]==='Unknown';return [l,un?x[1]:x[0],un?(DS[x[1]][0]||''):x[0]==='Pass'?'ok':'wn',x[2],x[0]==='Pass'?'':'deep',sys]});
- if(c.sales)cs.push(['Sales feedback',ss,TONE[ss]||'',ss==='Received'?'Received '+fd(c.sales.reply.dt):'Reply due '+fd(addD(c.sales.sent,2)),'tab','sl']);
+ if(c.sales)cs.push(['Sales feedback',ss,TONE[ss]||'',ss==='Received'?'Received '+fd(c.sales.reply.dt):ss==='Escalated'?'Escalated to the sales '+(escLv(c)>1?'head':'manager'):ss==='No response'?'No reply after follow-up':'Reply due '+fd(addD(c.sales.sent,2)),'tab','sl']);
  return `<section class="card pck rise" style="--i:0"><div class="pk1">${cs.map(cell).join('')}<button class="pks" data-a="srcs" aria-label="Source status">${ico('list',15)}<span>Source status</span></button></div>${f?`<div class="pk2">${ico('info',14)}<span>Free-look flag. You may call and email the customer, then move the case to servrec03. The call is yours, as per the Grid.</span></div>`:''}</section>`}
 
 function srcRows(c){const pm={Available:'Available','Retrieval pending':'Retrieval pending',Unavailable:'Not at source','Retrieval failed':'Source error','Not conducted':'Not at source'}[c.pc];
@@ -961,13 +1088,17 @@ function srcM(){const c=get(S.cid);
  modal('Source status · '+esc(c.id),`<p class="sm mute" style="margin-bottom:10px">What each source returned for this case. A missing value is shown as missing, never as zero.</p>${srcRows(c).map(([s,st])=>`<div class="srow"><div><b>${esc(s)}</b><span>${esc(DS[st][1])}</span></div>${chip(st,DS[st][0],1)}${st==='Available'?'':`<button class="btn out sm" data-a="deep" data-v="${esc(s)}">Open</button>`}</div>`).join('')}`)}
 
 function pSl(c){const s=c.sales;if(!s)return `<div class="g g1">${card('Sales feedback',`<p class="mute">No sales owner was found in CSPS for this policy.</p>`,{icon:'users'})}</div>`;
- const st=salesSt(c),ok=(S.sx[c.id]||{}).ok;
- const left=card('Request',`<div class="sl0"><span class="av3">${ini(s.to.replace(/\(.*\)/,'').trim())}</span><div><b>${esc(s.to)}</b><span>${esc(s.role)} · found in CSPS as the seller</span></div></div>
+ const st=salesSt(c),ok=(S.sx[c.id]||{}).ok,lv=escLv(c),mine=(c.calls||[]).filter(k=>k.to==='sales'),rows=ladder(c);
+ const prs=(lab,x,hit)=>`<div class="srow"><i class="av3">${x.fb?ico('users',15):ini(x.n.replace(/\(.*\)/,'').trim())}</i><div><b>${esc(x.n)}</b><span>${lab} · ${esc(x.role)}</span></div>${hit?chip('Notified','wn',1):''}</div>`;
+ const route=card('Routing',`<div class="sl0"><span class="av3">${ini(s.to.replace(/\(.*\)/,'').trim())}</span><div><b>${esc(s.to)}</b><span>${esc(s.role)} · seller in CSPS${s.ph?' · '+esc(s.ph):''}</span></div></div>
 <div class="sl1">${ok?chip('Owner confirmed','ok',1):`<span>Still in the system?</span><button class="btn out sm" data-a="sconf">Confirm</button>`}<span class="grow"></span><button class="btn gh sm" data-a="schg">Change owner</button></div>
-${kv([['Request sent',fd(s.sent)],['Reminder, T+1',fd(addD(s.sent,1))],['Reply due, T+2',fd(addD(s.sent,2))]])}
-<p class="sm faint" style="margin-top:10px">The portal sends the request when the case is assigned. The format and the channel are still to be confirmed.</p>`,{strip:1,act:chip(st,null,1)});
- const right=card('Sales reply',s.reply?`<h4 style="margin-top:0">Remarks</h4><p>${esc(s.reply.rem)}</p><h4>Recommendation</h4><p>${esc(s.reply.rec)}</p><p class="sm faint" style="margin-top:12px">Received ${fd(s.reply.dt)}. It goes into Sales Remarks and Sales Recommendation in the RCA.</p>`:`<div class="stt"><div class="ei">${ico(st==='No response'?'alert':'clock',22)}</div><b>${st==='No response'?'No response from sales':'Waiting for sales'}</b><p>${st==='No response'?'There was no reply by T+2, so this is closed as No response. Send the request again, or record a reply you got another way.':'The reply appears here and feeds the RCA. You can record one yourself if sales answered by email.'}</p></div>`,{icon:'chat',foot:s.reply?'':`<button class="btn out sm" data-a="sres">${st==='No response'?'Send again':'Send reminder'}</button><button class="btn pri sm" data-a="srec">Record reply</button>`});
- return `<div class="g g2">${left}${right}</div>`}
+${s.reply?'':`<h4>If there is no reply</h4>${prs('Level 1',escTo(c,1),lv>=1)}${prs('Level 2',escTo(c,2),lv>=2)}`}
+${mine.length?`<h4>Your calls</h4>${mine.map(k=>`<div class="kv"><span>${fd(k.ts.slice(0,10))}, ${k.ts.slice(11,16)}</span><b>${esc(k.out)}${k.out==='Connected'&&k.min?', '+k.min+' min':''}</b></div>`).join('')}`:''}
+${s.reply?'':`<p class="sm faint" style="margin-top:8px">Routed automatically when the case was assigned, from the seller and reporting line in CSPS. If CSPS has no manager or head, it goes to Sales Quality.</p>`}`,{strip:1,foot:s.reply?'':`<button class="btn out sm" data-a="call" data-v="sales">${ico('phone',14)}Call owner</button><button class="btn pri sm" data-a="srec">Record reply</button>`});
+ const rep2=card('Sales reply',s.reply?`${s.reply.via==='Voice'?`<div class="note" style="margin:0 0 4px">${ico('info',15)}<span>Captured by the AI assistant from the call. Check the wording before relying on it.</span></div>`:''}<h4 style="margin-top:0">Remarks</h4><p>${esc(s.reply.rem)}</p><h4>Recommendation</h4><p>${esc(s.reply.rec)}</p><p class="sm faint" style="margin-top:12px">Received ${fd(s.reply.dt)}${s.reply.via?' by '+s.reply.via:''}. It goes into Sales Remarks and Sales Recommendation in the RCA.</p>`:'',{icon:'chat'});
+ const lad=card('Follow-up',`<ol class="lad">${rows.map(ladRow).join('')}</ol><p class="sm faint" style="margin-top:12px">${s.reply?'Follow-up stopped when sales replied. ':'Each step stops as soon as sales replies. '}The assistant only asks for feedback and records the answer. It never discusses the decision. Timings are set by Service Recovery. Scripts and the reply format are still to be confirmed.</p>`,
+ {icon:'clock',act:chip(st,null,1),foot:s.reply?'':st==='No response'?`<button class="btn out sm" data-a="sres">Send again</button>`:`<button class="btn gh sm" data-a="spause">${ico(s.pause?'play':'pause',14,0,1)}${s.pause?'Resume follow-up':'Pause follow-up'}</button><button class="btn out sm" data-a="sres">Send reminder now</button><button class="btn out sm" data-a="sesc" ${lv>=2?'disabled':''}>Escalate now</button>`});
+ return `<div class="g g21"><div class="stack">${route}${s.reply?rep2:''}</div>${lad}</div>`}
 
 function handoffCard(c,done){const h=c.hand,ready=done&&c.stage==='cl';
  const steps=[['Copy the case details','For the CSPS note.'],['Reassign in CSPS','Move it to servrec03. You do this today; the portal writes it back later.'],['Confirm here','When CSPS shows servrec03.']];
@@ -979,24 +1110,68 @@ function decStrip(c){
  if(c.res)return `<div class="dcs"><div><b>Decision · ${OUT[c.res.o][1]}</b><span>${esc(c.res.h)} · ${c.status==='Closed'?'Closed':'Sent for approval'} ${esc(c.res.at)}</span></div>${chip(c.status,null,1)}<button class="btn out sm" data-a="close">View</button></div>`;
  return `<div class="dcs"><div><b>Decision not recorded yet</b><span>Record it here. The response and RCA items below fill in from it.</span></div><button class="btn pri sm" data-a="close">Record decision</button></div>`}
 function pCl(c){const done=CLI.every(([k])=>clOn(c,k)),n=CLI.filter(([k])=>clOn(c,k)).length;
- return `<div class="g g2">${card('Closure checklist',`${decStrip(c)}<ul class="cl">${CLI.map(([k,l,h])=>{const on=clOn(c,k),au=clAuto(c,k);return `<li><button class="ckb ${on?'on':''}" ${au||c.hand?'disabled':''} data-a="clt" data-v="${k}" role="checkbox" aria-checked="${on}" aria-label="${esc(l)}">${on?ico('check',13,3):''}</button><div><b>${l}</b><span>${k==='appr'&&ownClose(c)?'Not needed. This case is within SRO empowerment.':k==='appr'?'Follow the Empowerment Grid. The portal does not check it for you.':k==='resp'&&c.res?'Recorded when you closed the complaint.':k==='rca'&&c.res&&c.res.rca?'Recorded when you closed the complaint.':h}${k==='sales'?' Updated automatically.':''}</span></div></li>`}).join('')}</ul>`,{icon:'ok',act:chip(`${n} of ${CLI.length}`,done?'ok':'')})}
+ return `<div class="g g2">${card('Closure checklist',`${decStrip(c)}<ul class="cl">${CLI.map(([k,l,h])=>{const on=clOn(c,k),au=clAuto(c,k);return `<li><button class="ckb ${on?'on':''}" ${au||c.hand?'disabled':''} data-a="clt" data-v="${k}" role="checkbox" aria-checked="${on}" aria-label="${esc(l)}">${on?ico('check',13,3):''}</button><div><b>${l}</b><span>${k==='appr'&&ownClose(c)?'Not needed. This case is within SRO empowerment.':k==='appr'?'Follow the Empowerment Grid. The portal does not check it for you.':k==='resp'&&c.res?'Recorded when you closed the complaint.':k==='rca'&&c.res&&c.res.rca?'Recorded when you closed the complaint.':h}${k==='sales'||k==='cls'?' Updated automatically.':''}</span></div></li>`}).join('')}</ul>`,{icon:'ok',act:chip(`${n} of ${CLI.length}`,done?'ok':'')})}
 <div class="stack">${handoffCard(c,done)}${clockCard(c)}</div></div>`}
 
 /* --- phase 1 actions --- */
-A.adv=()=>{const c=get(S.cid),i=stIdx(c)+1;if(i>=STG.length)return;const k=STG[i][0];c.stage=k;(c.stt=c.stt||{})[k]=TODAY+' '+hm();c.na=NAD[k];c.due=addD(TODAY,1);toast('Moved to '+STG[i][1]);renderPage(false)};
+A.adv=()=>{const c=get(S.cid),i=stIdx(c)+1;if(i>=STG.length)return;const k=STG[i][0];if(k==='cl'&&!clOn(c,'cls')){toast('Confirm the classification first');return}c.stage=k;(c.stt=c.stt||{})[k]=TODAY+' '+hm();c.na=NAD[k];c.due=addD(TODAY,1);toast('Moved to '+STG[i][1]);renderPage(false)};
 A.srcs=()=>srcM();
 A.deep=t=>{const c=get(S.cid);toast(`Prototype: this would open ${t.dataset.v}${c?' for policy '+c.pol:''}`)};
 A.sconf=()=>{const c=get(S.cid);(S.sx[c.id]=S.sx[c.id]||{}).ok=1;ADD.push([TODAY+' '+hm(),'Case','Sales owner confirmed: '+c.sales.to,'Portal','SLS-OWN-'+(ADD.length+1),c.id]);toast('Sales owner confirmed');renderPane(false)};
 A.schg=()=>{const c=get(S.cid);modal('Change sales owner',`<form class="fm" data-f="sown"><p class="sm mute" style="margin-bottom:8px">Use this when the seller in CSPS has left or moved. The request goes to the new owner.</p><label>Name<input name="n" required value="${esc(c.sales.to)}"></label><label>Role<input name="r" required value="${esc(c.sales.role)}"></label><div class="df" style="padding:0;border:0"><button type="button" class="btn gh" data-a="mclose">Cancel</button><button class="btn pri">Save owner</button></div></form>`)};
 F.sown=f=>{const d=Object.fromEntries(new FormData(f)),c=get(S.cid);c.sales.to=d.n.trim();c.sales.role=d.r.trim();(S.sx[c.id]=S.sx[c.id]||{}).ok=1;ADD.push([TODAY+' '+hm(),'Case','Sales owner changed to '+c.sales.to,'Portal','SLS-OWN-'+(ADD.length+1),c.id]);closeModal();toast('Sales owner updated');renderPage(false)};
-A.sres=()=>{const c=get(S.cid),again=salesSt(c)==='No response';if(again)c.sales.sent=TODAY;ADD.push([TODAY+' '+hm(),'Case',(again?'Sales feedback request sent again to ':'Reminder sent to ')+c.sales.to,'Portal','SLS-RMD-'+(ADD.length+1),c.id]);toast(again?'Prototype: request would be sent again':'Prototype: reminder would be sent');renderPage(false)};
-A.srec=()=>modal('Record sales reply',`<form class="fm" data-f="srec"><p class="sm mute" style="margin-bottom:8px">Paste what sales told you. It goes into the RCA as Sales Remarks and Sales Recommendation.</p><label>Remarks<textarea name="rem" rows="4" required placeholder="What sales says about the sale"></textarea></label><label>Recommendation<textarea name="rec" rows="3" required placeholder="What sales recommends"></textarea></label><div class="df" style="padding:0;border:0"><button type="button" class="btn gh" data-a="mclose">Cancel</button><button class="btn pri">Save reply</button></div></form>`);
-F.srec=f=>{const d=Object.fromEntries(new FormData(f)),c=get(S.cid);c.sales.reply={dt:TODAY,ts:TODAY+' '+hm(),rem:d.rem.trim(),rec:d.rec.trim()};closeModal();toast('Sales reply recorded');renderPage(false)};
+A.sres=()=>{const c=get(S.cid),q=c.sales,again=salesSt(c)==='No response';if(again){q.sent=TODAY;q.boost=0;q.bts=[];q.pause=false;q.fu=null}ADD.push([TODAY+' '+hm(),'Case',(again?'Sales feedback request sent again to ':'AI WhatsApp reminder sent now to ')+q.to,'Portal','SLS-RMD-'+(ADD.length+1),c.id]);toast(again?'Prototype: the request would be sent again and the follow-up would start over':'Prototype: the AI assistant would send the reminder now');renderPage(false)};
+A.spause=()=>{const c=get(S.cid),q=c.sales;q.pause=!q.pause;ADD.push([TODAY+' '+hm(),'Case',q.pause?'Automatic sales follow-up paused':'Automatic sales follow-up resumed','Portal','SLS-PAU-'+(ADD.length+1),c.id]);toast(q.pause?'Follow-up paused. Nothing more is sent until you resume it':'Follow-up resumed');renderPage(false)};
+A.sesc=()=>{const c=get(S.cid),q=c.sales;if(escLv(c)>=2)return;q.boost=(q.boost||0)+1;(q.bts=q.bts||[]).push(TODAY+' '+hm());toast('Prototype: the escalation would be sent now');renderPage(false)};
+A.srec=()=>modal('Record sales reply',`<form class="fm" data-f="srec"><p class="sm mute" style="margin-bottom:8px">Paste what sales told you. It goes into the RCA as Sales Remarks and Sales Recommendation.</p><label>Remarks<textarea name="rem" rows="4" required placeholder="What sales says about the sale"></textarea></label><label>Recommendation<textarea name="rec" rows="3" required placeholder="What sales recommends"></textarea></label><label>How did the reply reach you?<select name="via"><option>Email</option><option>WhatsApp</option><option>Phone call</option><option>Other</option></select></label><div class="df" style="padding:0;border:0"><button type="button" class="btn gh" data-a="mclose">Cancel</button><button class="btn pri">Save reply</button></div></form>`);
+F.srec=f=>{const d=Object.fromEntries(new FormData(f)),c=get(S.cid);c.sales.reply={dt:TODAY,ts:TODAY+' '+hm(),via:d.via,rem:d.rem.trim(),rec:d.rec.trim()};closeModal();toast('Sales reply recorded');renderPage(false)};
 A.clt=t=>{const c=get(S.cid),s=clState(c),k=t.dataset.v;s[k]=!s[k];renderPane(false)};
 A.hcopy=()=>{const c=get(S.cid);copyText(`Case ${c.id} · ${c.cu} · Policy ${c.pol}\nReassign to servrec03 for closure.`,'Details copied')};
 A.hand=()=>{const c=get(S.cid);if(c.stage!=='cl'||!CLI.every(([k])=>clOn(c,k)))return;c.hand=TODAY+' '+hm();c.na='Handed off to servrec03';c.due=null;ADD.push([c.hand,'Case','Handed off to servrec03 (reassigned in CSPS)','Portal','HND-'+(ADD.length+1),c.id]);toast('Handed off to servrec03');renderPage(false)};
 
-const PANES={ov:pOv,pc:pPc,cp:pCp,pf:pPf,dc:pDc,hi:pHi,sl:pSl,vb:pVb,dr:pDr,cl:pCl};
+/* --- manual call actions --- */
+A.call=t=>{const c=get(S.cid);closeMenus();S.call={...callTarget(c,t.dataset.v),st:'ready',sec:0};callDraw()};
+A.clog=()=>{S.call.st='wrap';S.call.sec=0;callDraw()};
+A.cgo=()=>{const k=S.call;k.st='live';k.sec=0;callDraw();k._t=setInterval(()=>{k.sec++;const e=$('#cth');if(e)e.textContent=mm(k.sec);else{clearInterval(k._t);k._t=null}},1000)};
+A.cend=()=>{const k=S.call;clearInterval(k._t);k._t=null;k.st='wrap';callDraw()};
+F.call=f=>{const d=Object.fromEntries(new FormData(f)),c=get(S.cid),k=S.call;if(d.out==='Connected'&&!d.note.trim()){toast('Add the gist of the call');return}
+ (c.calls=c.calls||[]).push({to:k.type,who:k.n,ts:TODAY+' '+hm(),out:d.out,min:Math.max(0,+d.min||0),note:d.note.trim(),by:'SRO'});closeModal();S.call=null;toast('Call logged');renderPage(false)};
+A.hct=t=>{S.hct=t.dataset.v;renderPane(false)};
+/* --- classify and defend (the last step before close) --- */
+const asIx=()=>STG.findIndex(x=>x[0]==='as');
+function pAs(c){return `<div class="asw"><div class="ash">${seg('cseg',[['cls','Classification'],['def','Defensibility']],S.cseg,'cseg',{sm:1})}</div>${S.cseg==='def'?pDef(c):pCls(c)}</div>`}
+function pCls(c){const x=CLS[c.id],k=c.cls,done=!!(k&&k.ok),edit=!!S.cedit[c.id],ready=stIdx(c)>=asIx(),df=defense(c),cur=k||{};
+ const basis=['Complaint letter',...(c.pc==='Available'?['PCVC evidence']:[]),...(c.sales&&c.sales.reply?['Sales reply']:[]),...(vbFull(c)?['AI call summary']:[]),...(custCalls(c).some(q=>q.out==='Connected')?['Call notes']:[]),...(c.st!=='Mis-selling'?['Payment history']:[])];
+ const rows=[['Stream',c.st,c.st],['Issue',c.is,x.is],['Sub-issue',c.sub,x.sub],['Root cause',null,x.rc],['Attribution',null,x.at]];
+ const left=card('AI suggestion',`<table class="cmp"><thead><tr><th>Field</th><th>At intake</th><th>Suggested now</th></tr></thead><tbody>${rows.map(([f,a,b])=>`<tr><td>${f}</td><td>${a==null?'<span class="na">Not set at intake</span>':esc(a)}</td><td><b style="font-weight:550">${esc(b)}</b>${a!=null&&a!==b?' '+chip('Changed','in'):''}</td></tr>`).join('')}</tbody></table>
+<div class="conf">Confidence ${meter(x.cf)}<b>${confL(x.cf)} · ${x.cf}%</b></div><p class="sm basis"><span class="faint">Based on</span> ${basis.join(', ')}</p>
+<p class="sm faint" style="margin-top:10px">A starting point only. A field can stay Not determined when the record does not support it.</p>`,{icon:'spark'});
+ const sel=(n,opts,v)=>`<select name="${n}">${opts.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+ const issues=[...new Set([...CASES.map(q=>q.is),x.is,c.is])].sort(),o0=(c.res&&c.res.o)||cur.o||'';
+ let right;
+ if(done&&!edit)right=card('Confirmed classification',kv([['Outcome',OUT[k.o][1]],['Issue',k.is],['Sub-issue',k.sub],['Root cause',k.rc],['Attribution',k.at],['Defensibility',k.band],['Confirmed',fd(k.ts.slice(0,10))+', '+k.ts.slice(11,16)+' by '+k.by]]),{icon:'ok',act:chip('Confirmed','ok',1),foot:c.hand?'':`<button class="btn out sm" data-a="cedit">Edit</button>`});
+ else right=card('Confirm classification',`${ready?'':`<div class="note">${ico('info',15)}<span>Classification is the last step. Send your response and move the case to Assess. Then confirm it here.</span></div>`}<form id="clsf" class="fm" data-f="cls"><fieldset class="fs" ${ready?'':'disabled'}>
+<div class="r2"><label>Outcome<select name="o" required>${o0?'':'<option value="" disabled selected>Choose an outcome</option>'}${Object.keys(OUT).map(o=>`<option value="${o}" ${o===o0?'selected':''}>${OUT[o][1]}</option>`).join('')}</select></label><label>Root cause${sel('rc',RCS,cur.rc||x.rc)}</label></div>
+<div class="r2"><label>Issue${sel('is',issues,cur.is||x.is)}</label><label>Attribution${sel('at',ATS,cur.at||x.at)}</label></div>
+<label>Sub-issue<input name="sub" required value="${esc(cur.sub||x.sub)}"></label>
+<div class="cf-ck"><label class="ck2"><input type="checkbox" name="rev" required>I have reviewed the defensibility check <span class="chip ${df.tone}">${df.band}</span></label><button type="button" class="btn gh sm" data-a="cseg" data-v="def">View</button></div></fieldset></form>
+<p class="sm faint" style="margin-top:10px">The outcome is your decision. The AI recommendation is not applied here.</p>`,{icon:'tag',foot:`<button class="btn pri" form="clsf" ${ready?'':'disabled'}>${ico('check',15,2)}Confirm classification</button>`});
+ return `<div class="g g2">${left}${right}</div>`}
+function pDef(c){const df=defense(c),cv=(CLS[c.id]||{}).cov||[],CV={ok:['Evidence','ok'],part:['Partly','wn'],none:['None','er']};
+ const left=card('Defensibility',`<div class="rec"><small>Where the record stands today</small><div class="o"><i class="${df.tone}"></i>${df.band}</div><div class="r"><em>${df.gp} gap${df.gp===1?'':'s'}, ${df.pt} partial, ${df.cx} that cannot be assessed</em></div></div>
+${df.F.map(([l,st,tx,go])=>`<div class="srow"><div><b>${l}</b><span>${esc(tx)}</span></div>${chip(st,FS[st],1)}${go?`<button class="btn out sm" data-a="${go==='call'?'call':'tab'}" data-v="${go==='call'?'customer':go}">${FGO[go]}</button>`:''}</div>`).join('')}`,{icon:'shieldok'});
+ const right=card('Allegations and evidence',`${c.al.map((a,i)=>{const q=cv[i];return `<div class="srow"><div><b>${esc(a)}</b><span>${q?esc(q[1]):'No coverage data.'}</span></div>${q?chip(CV[q[0]][0],CV[q[0]][1],1):chip('Cannot assess','',1)}</div>`}).join('')}
+<p class="sm faint" style="margin-top:12px">Advisory only. It reads the case record in this portal. It does not decide the outcome and it is not legal advice. The rule set will be owned by Compliance (link pending), and the scoring here is a prototype. A missing record is shown as missing, never as zero.</p>`,{icon:'list'});
+ return `<div class="g g2">${left}${right}</div>`}
+A.cseg=t=>{S.cseg=t.dataset.v;renderPane(false)};
+A.cedit=()=>{S.cedit[S.cid]=1;S.cseg='cls';renderPane(false)};
+F.cls=f=>{const d=Object.fromEntries(new FormData(f)),c=get(S.cid),df=defense(c),was=!!(c.cls&&c.cls.ok),ts=TODAY+' '+hm();
+ c.cls={ok:true,o:d.o,is:d.is,sub:d.sub.trim(),rc:d.rc,at:d.at,band:df.band,ts,by:'SRO'};delete S.cedit[c.id];
+ ADD.push([ts,'Case',(was?'Classification updated: ':'Classification confirmed: ')+c.cls.is+', '+c.cls.rc+'. Defensibility '+df.band,'Case system','CLF-'+c.id.slice(-5)+'-'+(ADD.length+1),c.id]);
+ if(c.stage==='as'){c.stage='cl';(c.stt=c.stt||{}).cl=ts;c.na=c.res?NAD.cl:'Record the decision, then reassign to servrec03';c.due=addD(TODAY,1)}
+ toast(was?'Classification updated':'Classification confirmed'+(c.stage==='cl'?'. Moved to Close':''));renderPage(false)};
+
+const PANES={ov:pOv,pc:pPc,cp:pCp,pf:pPf,dc:pDc,hi:pHi,sl:pSl,vb:pVb,dr:pDr,as:pAs,cl:pCl};
 
 /* ===== modals ===== */
 function c360(){const c=get(S.cid);modal('Customer 360 · '+esc(c.cu),`<p class="sm mute" style="margin-bottom:8px">Prototype summary. In production this opens the Customer 360 record.</p>${kv([['Customer ID',c.cid],['Active policies',1],['Mobile',c.mob],['Email',c.em],['Last interaction','Service request · '+fd(c.sh[0][2])]])}`)}
@@ -1021,24 +1196,25 @@ F.note=f=>addEv(f,'Note added','NOTE');F.query=f=>addEv(f,'Query raised','QRY');
 /* ===== close complaint ===== */
 const ownClose=c=>!!c.emp&&!EMP[c.id].no.some(x=>/above the SRO limit/.test(x));
 function closeM(){const c=get(S.cid),a=AID[c.id],own=ownClose(c);
+ if(!c.res&&!(c.cls&&c.cls.ok))return modal('Confirm the classification first',`<p>Classification and the defensibility check come last, before the complaint is closed.</p><p class="sm mute" style="margin-top:8px">${stIdx(c)<STG.findIndex(x=>x[0]==='as')?'Send your response and move the case to Assess. Then confirm the classification here.':'Review the defensibility check and confirm the classification. Then close the complaint.'}</p>`,`<button class="btn gh" data-a="mclose">Not now</button><button class="btn pri" data-a="goas">Open Classify & defend</button>`);
  if(c.res)return modal(c.status==='Closed'?'Resolution':'Waiting for approval',kv([['Status',c.status],['Decision',OUT[c.res.o][1]],['Remedy',esc(c.res.h)],[c.status==='Closed'?'Closed on':'Sent on',c.res.at],['Summary',esc(c.res.t)]]));
  modal('Close complaint · '+c.id,`<form class="fm" data-f="close"><div class="note ${own?'okn':''}" style="margin:0">${ico(own?'shieldok':'info',15,2)}<span>${own?'Within your empowerment. You can close this complaint yourself.':esc(EMP[c.id].dec)+' Sending it moves the case to Pending approval.'}</span></div>
-<div class="r2"><label>Decision<select name="o">${Object.keys(OUT).map(o=>`<option value="${o}" ${o===a.o?'selected':''}>${OUT[o][1]}</option>`).join('')}</select></label><label>Remedy<input name="h" value="${esc(a.h+(a.amt?' · '+a.amt:''))}"></label></div>
+<div class="r2"><label>Decision<select name="o">${Object.keys(OUT).map(o=>`<option value="${o}" ${o===((c.cls&&c.cls.o)||a.o)?'selected':''}>${OUT[o][1]}</option>`).join('')}</select></label><label>Remedy<input name="h" value="${esc(a.h+(a.amt?' · '+a.amt:''))}"></label></div>
 <label>Closure summary<textarea name="t" rows="4" required>${esc(a.why)}</textarea></label>
 <label class="ck2"><input type="checkbox" name="rep" required>Final reply sent to the customer</label>
 <label class="ck2"><input type="checkbox" name="rca">RCA filled in and saved</label>
 <p class="sm faint">Filled in from the AI recommendation. Change anything before you ${own?'close':'send'}.</p>
 <div class="df" style="padding:0;border:0"><button type="button" class="btn gh" data-a="mclose">Cancel</button><button class="btn pri">${ico(own?'check':'right',15,2)}${own?'Close complaint':'Send for approval'}</button></div></form>`)}
 F.close=f=>{const d=Object.fromEntries(new FormData(f)),c=get(S.cid),own=ownClose(c),at=fd(TODAY)+', '+hm();
- c.res={o:d.o,h:d.h,t:d.t,at,rca:!!d.rca};c.status=own?'Closed':'Pending approval';
+ c.res={o:d.o,h:d.h,t:d.t,at,rca:!!d.rca};if(c.cls)c.cls.o=d.o;c.status=own?'Closed':'Pending approval';
  if(!c.hand){if(c.stage!=='cl'){c.stage='cl';(c.stt=c.stt||{}).cl=TODAY+' '+hm()}c.na=own?NAD.cl:'Wait for approval, then reassign to servrec03';c.due=addD(TODAY,1)}
  ADD.push([TODAY+' '+hm(),'Case',own?`Complaint closed: ${OUT[d.o][1]}`:`Sent to Head of SRO for approval: ${OUT[d.o][1]}`,'Case system','CLS-'+c.id.slice(-5),c.id]);
  closeModal();toast(own?'Complaint closed':'Sent to Head of SRO for approval');renderPage(false)};
-A.close=()=>{closeMenus();closeM()};
+A.close=()=>{closeMenus();closeM()};A.goas=()=>{closeModal();setTab('as')};
 
 /* ===== actions ===== */
 A.nav=t=>{S.view=t.dataset.v;renderPage(true)};
-A.open=t=>{const c=get(t.dataset.v);if(!c)return;S.view='case';S.cid=c.id;S.tab='ov';S.mode=MK[c.mode]||'video';S.vt='player';S.tlf='All';S.pl={on:0,t:0,dur:252};S.typing=false;S.ex={};renderPage(true)};
+A.open=t=>{const c=get(t.dataset.v);if(!c)return;S.view='case';S.cid=c.id;S.tab='ov';S.mode=MK[c.mode]||'video';S.vt='player';S.tlf='All';S.pl={on:0,t:0,dur:252};S.typing=false;S.ex={};S.cseg='cls';S.hct='Emails';renderPage(true)};
 A.back=()=>{S.view='list';renderPage(true)};
 A.tab=t=>setTab(t.dataset.v);
 A.dd=t=>{const d=t.closest('.dd');d.classList.toggle('open');if(d.id==='dd-bell'){S.unread=0;const b=$('.badge');if(b)b.remove()}};
@@ -1098,8 +1274,8 @@ async function exportRca(c){const ms=c.st==='Mis-selling',X=t=>String(t).replace
   L('Customer Approached during FLC','[Yes / No]'),L('Case process through STP','[Yes / No]'),L('First premium Debit Mode',c.pm+' [confirm: NACH / Cheque / Online]'),L('Green Channel Eligibility','[Yes / No]'),
   L('Customer Profile / Income',c.occ+' [Self Employed / Salaried]'),L('Customer Profession','[Doctor / Business / Teacher / IT Engineer / Banker etc.]'),L('Customer Annual Income',c.inc),
   H('Pre-checks (portal)'),L('Free look',chkT(c,'flc')),L('Extended free look',chkT(c,'xflc')),L('Sales aversion mail (AOP mailbox)',chkT(c,'av')),L('Bank complaints mail (bankcomplaints@)',chkT(c,'bk')),H('PCVC Remarks'),L('PCVC Mode',ms?c.mode+' (evidence: '+c.pc.toLowerCase()+') [Outbound Call / Video PCVC / Email / Chat / AVF / Webchat]':'Not applicable'),L('PCVC Remarks','[SRO to listen to the PCVC and share the remarks]'),
-  H('Calling Remarks'),L('Customer Contacted',vbFull(c)?'Yes, AI investigation call ('+vbDur(c)+', '+VS[c.id].lang+')':'[Yes / No]'),L('Number of attempts',f),L('Direct Escalation','[Yes / No] (current level '+c.esc+')'),L('Calling Comments',vbFull(c)?VB[c.id].sum:'[Gist of customer VOC and your discussion, in 3 to 4 points]'),
-  H('Sales Inputs'),L('Sales owner',c.sales?c.sales.to+', '+c.sales.role+'. Request sent '+fd(c.sales.sent):f),L('Sales Remarks',c.sales&&c.sales.reply?c.sales.reply.rem:f),L('Sales Recommendation',c.sales&&c.sales.reply?c.sales.reply.rec:f),H('Resolution: SRO decision on the case'),Pp(c.res?OUT[c.res.o][1]+'. '+c.res.h+'. '+c.res.t:f),Pp('Empowerment: '+EMP[c.id].dec),Pp('AI recommendation for reference (draft): '+OUT[AID[c.id].o][1]+'. '+AID[c.id].h+(AID[c.id].amt?' ('+AID[c.id].amt+')':'')+'. Before deciding: '+TD[c.id][0]+'.')].join('');
+  H('Calling Remarks'),L('Customer Contacted',callCont(c)),L('Number of attempts',callAtt(c)||f),L('Direct Escalation','[Yes / No] (current level '+c.esc+')'),L('Calling Comments',callCom(c)),
+  H('Sales Inputs'),L('Sales owner',c.sales?c.sales.to+', '+c.sales.role+'. Request sent '+fd(c.sales.sent):f),L('Sales follow-up',c.sales?followTxt(c):f),L('Sales Remarks',c.sales&&c.sales.reply?c.sales.reply.rem:f),L('Sales Recommendation',c.sales&&c.sales.reply?c.sales.reply.rec:f),H('Resolution: SRO decision on the case'),Pp(c.res?OUT[c.res.o][1]+'. '+c.res.h+'. '+c.res.t:f),Pp('Empowerment: '+EMP[c.id].dec),Pp('AI recommendation for reference (draft): '+OUT[AID[c.id].o][1]+'. '+AID[c.id].h+(AID[c.id].amt?' ('+AID[c.id].amt+')':'')+'. Before deciding: '+TD[c.id][0]+'.'),...clsRca(c,H,L,Pp)].join('');
  const W='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"',hd='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
  const blob=zip([['[Content_Types].xml',hd+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
   ['_rels/.rels',hd+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
